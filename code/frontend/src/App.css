@@ -1897,6 +1897,473 @@
 }
 
 /* --------------------------------------------------------------------------
+   WHITE-BOX EXPLANATION — REDESIGNED
+   -------------------------------------------------------------------------- */
+
+.wb-summary-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  font-size: 13.5px;
+  color: #334155;
+  line-height: 1.6;
+}
+.wb-summary-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+
+/* Metric Cards Grid */
+.wb-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.wb-metric-card {
+  border: 1px solid;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wb-metric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wb-metric-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.wb-metric-score {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.wb-score-bar-track {
+  height: 6px;
+  background: rgba(0,0,0,0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.wb-score-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.wb-metric-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wb-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.wb-detail-label { color: #64748b; font-weight: 600; }
+.wb-detail-val { color: #0f172a; font-weight: 700; }
+
+.wb-formula-box {
+  background: rgba(0,0,0,0.04);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 11.5px;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wb-formula-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #94a3b8;
+}
+.wb-formula-text { font-family: monospace; line-height: 1.4; color: #1e293b; }
+
+.wb-metric-meaning {
+  font-size: 11.5px;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* Probabilities */
+.wb-prob-section {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+}
+.wb-section-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+.wb-section-sub {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0 0 16px;
+}
+.wb-prob-bars { display: flex; flex-direction: column; gap: 12px; }
+.wb-prob-row { display: flex; flex-direction: column; gap: 6px; }
+.wb-prob-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.wb-prob-label { font-size: 13px; font-weight: 600; color: #1e293b; }
+.wb-prob-star { color: #f59e0b; }
+.wb-prob-pct { font-size: 13px; font-weight: 800; }
+.wb-prob-track {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.wb-prob-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.6s ease;
+}
+
+/* Context chips */
+.wb-context-section {
+  margin-bottom: 20px;
+}
+.wb-context-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.wb-context-chip {
+  display: inline-block;
+  padding: 5px 12px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #334155;
+  font-weight: 500;
+}
+
+/* Limits notice */
+.wb-limits-box {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+.wb-limits-icon { font-size: 20px; flex-shrink: 0; }
+.wb-limits-list {
+  margin: 6px 0 0 0;
+  padding-left: 16px;
+  font-size: 12.5px;
+  color: #9a3412;
+  line-height: 1.6;
+}
+
+/* White-box badge */
+.white-box-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   TRAINING PLAN — REDESIGNED
+   -------------------------------------------------------------------------- */
+
+.training-plan-card {}
+
+.plan-badge.reviewed {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.plan-badge.draft {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tp-duration-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 13.5px;
+  color: #334155;
+  margin-bottom: 20px;
+}
+.tp-duration-icon { font-size: 18px; }
+
+/* Focus Area Cards Grid */
+.tp-focus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.tp-focus-card {
+  border: 1px solid;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tp-focus-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tp-focus-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.tp-focus-icon { font-size: 18px; }
+.tp-focus-score {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.tp-score-track {
+  height: 6px;
+  background: rgba(0,0,0,0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.tp-score-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.tp-focus-info { display: flex; flex-direction: column; gap: 6px; }
+.tp-starting-point {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 6px 10px;
+  background: rgba(0,0,0,0.04);
+  border-radius: 8px;
+}
+.tp-sp-label { color: #64748b; font-weight: 600; }
+.tp-sp-val { color: #0f172a; font-weight: 700; }
+.tp-goal-text { font-size: 12.5px; color: #475569; margin: 0; line-height: 1.4; }
+
+.tp-session-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tp-session-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.4;
+}
+.tp-session-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tp-safety-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #9a3412;
+  background: rgba(234,88,12,0.06);
+  border-radius: 8px;
+  padding: 7px 10px;
+  line-height: 1.4;
+}
+
+/* Weekly Schedule */
+.tp-schedule-section { margin-bottom: 22px; }
+.tp-section-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 12px;
+}
+.tp-schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+.tp-schedule-card {
+  border: 1px solid;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tp-sday {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.tp-sactivity { font-size: 13px; font-weight: 600; color: #1e293b; line-height: 1.4; }
+.tp-sduration { font-size: 11px; color: #64748b; font-weight: 600; }
+
+/* Coach Feedback */
+.tp-coach-feedback { margin-bottom: 20px; }
+.tp-feedback-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 8px;
+}
+.tp-feedback-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 13.5px;
+  color: #0f172a;
+  resize: vertical;
+  min-height: 90px;
+  outline: none;
+  box-sizing: border-box;
+  font-family: inherit;
+  transition: border-color 0.18s;
+}
+.tp-feedback-textarea:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+
+/* Footer */
+.tp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+.tp-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+  flex: 1;
+}
+.tp-save-btn {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.25);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.tp-save-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  box-shadow: 0 6px 18px rgba(37,99,235,0.35);
+  transform: translateY(-1px);
+}
+.tp-save-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* --------------------------------------------------------------------------
+   IMPROVEMENT FOCUS — REDESIGNED
+   -------------------------------------------------------------------------- */
+.improvement-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.improvement-item {
+  border: 1px solid;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.improvement-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.improvement-body { display: flex; flex-direction: column; gap: 4px; }
+.improvement-body strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.improvement-body p {
+  font-size: 12.5px;
+  color: #475569;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
    RESPONSIVE DESIGN RULES
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {

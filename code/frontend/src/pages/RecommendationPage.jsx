@@ -450,26 +450,36 @@ export function RecommendationPage({ assessment, onBack, onReviewSaved }) {
 
       {/* IMPROVEMENT */}
       <section className="recommendation-card">
-        <h2>Improvement Focus</h2>
-        <p className="section-description">Areas that may benefit from additional training.</p>
+        <div className="card-title">
+          <div>
+            <h2>🎯 Improvement Focus Areas</h2>
+            <p>Areas that may benefit from additional targeted training this semester.</p>
+          </div>
+        </div>
 
         <div className="improvement-grid">
-          <div className="improvement-item">
-            <span>🏃</span>
-            <strong>Sprint Speed</strong>
-            <p>Work on acceleration and running technique.</p>
+          <div className="improvement-item" style={{ borderColor: "#bfdbfe", background: "#eff6ff" }}>
+            <div className="improvement-icon-wrap" style={{ background: "#dbeafe" }}>🏃</div>
+            <div className="improvement-body">
+              <strong>Sprint Speed</strong>
+              <p>Work on acceleration and running technique with interval drills.</p>
+            </div>
           </div>
 
-          <div className="improvement-item">
-            <span>💪</span>
-            <strong>Core Strength</strong>
-            <p>Improve plank and core endurance.</p>
+          <div className="improvement-item" style={{ borderColor: "#bbf7d0", background: "#f0fdf4" }}>
+            <div className="improvement-icon-wrap" style={{ background: "#dcfce7" }}>💪</div>
+            <div className="improvement-body">
+              <strong>Core Strength</strong>
+              <p>Improve plank endurance and trunk stability with progressive exercises.</p>
+            </div>
           </div>
 
-          <div className="improvement-item">
-            <span>🫁</span>
-            <strong>Endurance</strong>
-            <p>Include regular aerobic conditioning.</p>
+          <div className="improvement-item" style={{ borderColor: "#fed7aa", background: "#fff7ed" }}>
+            <div className="improvement-icon-wrap" style={{ background: "#ffedd5" }}>🫁</div>
+            <div className="improvement-body">
+              <strong>Endurance</strong>
+              <p>Include regular aerobic conditioning sessions to build base capacity.</p>
+            </div>
           </div>
         </div>
       </section>
