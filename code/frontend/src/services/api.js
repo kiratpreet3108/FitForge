@@ -28,17 +28,16 @@ export const api = {
   baseUrl: API_BASE_URL,
 
   async login(identifier, password, role) {
-    // For students/parents, identifier is a roll no (e.g. STU-001)
-    // For coach/admin, identifier is an email address
-    const isRollNo = /^STU-\d+$/i.test((identifier || "").trim());
+    // Backend reads `email` OR `rollNo` field — send the right one
+    // Roll numbers match pattern STU-001, STU-002, etc.
+    const trimmed = (identifier || "").trim();
+    const isRollNo = /^STU-\d+$/i.test(trimmed);
+    const body = isRollNo
+      ? { rollNo: trimmed, password, role }
+      : { email: trimmed, password, role };
     return request("/api/auth/login", {
       method: "POST",
-      body: JSON.stringify({
-        email: isRollNo ? undefined : identifier,
-        rollNo: isRollNo ? identifier : undefined,
-        password,
-        role,
-      }),
+      body: JSON.stringify(body),
     });
   },
 
