@@ -1,0 +1,107 @@
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+
+function getAuthHeader() {
+  const token = localStorage.getItem("fitforge_token");
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+async function request(endpoint, options = {}) {
+  const headers = {
+    "Content-Type": "application/json",
+    ...getAuthHeader(),
+    ...(options.headers || {}),
+  };
+
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    ...options,
+    headers,
+  });
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.message || `Request failed with status ${response.status}`);
+  }
+  return data;
+}
+
+export const api = {
+  baseUrl: API_BASE_URL,
+
+  async login(identifier, password, role) {
+    // For students/parents, identifier is a roll no (e.g. STU-001)
+    // For coach/admin, identifier is an email address
+    const isRollNo = /^STU-\d+$/i.test((identifier || "").trim());
+    return request("/api/auth/login", {
+      method: "POST",
+      body: JSON.stringify({
+        email: isRollNo ? undefined : identifier,
+        rollNo: isRollNo ? identifier : undefined,
+        password,
+        role,
+      }),
+    });
+  },
+
+  async demoLogin(role) {
+    return request("/api/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ demoRole: role }),
+    });
+  },
+
+  async getMe() {
+    return request("/api/auth/me");
+  },
+
+  async getAssessments() {
+    return request("/api/assessments");
+  },
+
+  async getAssessmentById(id) {
+    return request(`/api/assessments/${id}`);
+  },
+
+  async createAssessment(payload) {
+    return request("/api/assessments", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  async batchUploadAssessments(assessments, autoPredict = true) {
+    return request("/api/assessments/batch", {
+      method: "POST",
+      body: JSON.stringify({ assessments, autoPredict }),
+    });
+  },
+
+  async predictAssessment(id) {
+    return request(`/api/assessments/${id}/predict`, {
+      method: "POST",
+    });
+  },
+
+  async reviewAssessment(id, decision, overrideValue = "", coachFeedback = "") {
+    return request(`/api/assessments/${id}/review`, {
+      method: "POST",
+      body: JSON.stringify({ decision, overrideValue, coachFeedback }),
+    });
+  },
+
+  async reviewTrainingPlan(id, coachFeedback) {
+    return request(`/api/assessments/${id}/training-plan/review`, {
+      method: "POST",
+      body: JSON.stringify({ coachFeedback }),
+    });
+  },
+
+  async getStudents() {
+    return request("/api/students");
+  },
+
+  async getStudentHistory(studentId) {
+    return request(`/api/students/${studentId}/history`);
+  },
+};
+
+export default api;

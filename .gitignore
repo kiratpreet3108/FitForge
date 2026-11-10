@@ -477,3 +477,8 @@ npm-debug.log*
 ## ML artifacts (keep small models tracked if needed, ignore large ones)
 code/ml/**/__pycache__/
 *.pkl.lock
+
+
+# Local SQLite databases and environment variables
+*.db
+.env

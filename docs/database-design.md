@@ -156,3 +156,13 @@ CREATE TABLE Admins (
 Assessments are currently persisted in a flat, interim structure rather
 than this full relational schema. Migrating to the schema above is the
 next planned increment — see [Scope](scope.md).
+
+
+## Phase 1 Migration Status (Completed)
+
+The relational schema is now actively implemented in `code/backend/db/`:
+- **DDL:** `db/schema.sql` (PostgreSQL) and `db/schema.sqlite.sql` (SQLite for zero-config local testing).
+- **Unified DB Client:** `db/database.js` supporting both PostgreSQL (via `pg.Pool`) and SQLite with automatic fallback.
+- **Repository Pattern:** `db/repository.js` providing relational queries for Students, Assessments, Recommendations, and Coaches.
+- **Migration & Seeding:** `npm run migrate` (migrates flat `assessments.json` into relational tables) and `npm run seed` (seeds coach profiles, synthetic students, and longitudinal test data).
+- **Longitudinal API:** Added `GET /api/students` and `GET /api/students/:id/history` to support progress comparison charts across assessment cycles.
