@@ -239,7 +239,7 @@ export function CoachDashboard({ onLogout, onNewAssessment, onViewAssessment }) 
           <div className="alert-icon">✅</div>
           <div className="alert-body">
             <strong>Batch Upload Complete: {batchBanner.count} Student Assessment{batchBanner.count > 1 ? "s" : ""} Processed!</strong>
-            <p>Assessments mapped into the database with white-box feature attribution. Click &quot;View AI Analysis&quot; below to review.</p>
+            <p>Assessments mapped into the database with transparent feature attribution. Click &quot;View AI Analysis&quot; below to review.</p>
           </div>
         </div>
       )}

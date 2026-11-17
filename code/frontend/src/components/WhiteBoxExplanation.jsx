@@ -27,7 +27,7 @@ export function WhiteBoxExplanation({ explanation, prediction }) {
           <h2>🔎 Why this fitness result?</h2>
           <p>Every score comes from a visible calculation using this student's recorded data.</p>
         </div>
-        <span className="white-box-badge">White-box · Transparent ML</span>
+        <span className="white-box-badge">Explainable AI Attribution</span>
       </div>
 
       {explanation.resultExplanation && (

@@ -242,7 +242,7 @@ export function RecommendationPage({ assessment, onBack, onReviewSaved }) {
                   Each sport match % is mathematically decomposed into <strong>exact physical test contributions</strong>.
                 </p>
               </div>
-              <span className="white-box-badge">White-box ML Engine</span>
+              <span className="white-box-badge">Explainable ML Engine</span>
             </div>
 
             <div className="wb-math-note">
@@ -336,7 +336,7 @@ export function RecommendationPage({ assessment, onBack, onReviewSaved }) {
             <div className="sim-header-row">
               <div>
                 <h2 className="sim-title">
-                  <span>🔮</span> White-Box &quot;What-If&quot; Target Simulator
+                  <span>🔮</span> Interactive &quot;What-If&quot; Performance Simulator
                 </h2>
                 <p className="section-description">
                   Test how hypothetical physical improvements alter mathematical sports suitability in real-time.
