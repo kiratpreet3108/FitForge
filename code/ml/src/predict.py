@@ -120,37 +120,64 @@ def compute_white_box_breakdown(sport_name, total_score, values):
             norm = (max_v - val) / (max_v - min_v)
         else:
             norm = (val - min_v) / (max_v - min_v)
-        norm = max(0.1, min(1.0, norm))
+        # If student's performance is below the acceptable athletic minimum, capability is 0.0 (no false positive attribution)
+        norm = max(0.0, min(1.0, norm))
         weighted_score = norm * item["weight"]
-        raw_scores.append((item, val, weighted_score))
+        raw_scores.append((item, val, weighted_score, norm))
 
-    sum_weighted = sum(s[2] for s in raw_scores) or 1.0
+    sum_weighted = sum(s[2] for s in raw_scores)
 
     breakdown = []
+    # If total sport score is 0 or all tests are in the deficit zone
+    if total_score <= 0 or sum_weighted <= 0:
+        for item, val, w_score, norm in raw_scores:
+            unit = "s" if "sprint" in item["key"] or "shuttle" in item["key"] or "plank" in item["key"] else " cm" if "jump" in item["key"] or "height" in item["key"] or "flexibility" in item["key"] else " reps"
+            breakdown.append({
+                "component": item["name"],
+                "recordedValue": f"{val}{unit}",
+                "contribution": 0,
+                "contributionLabel": "+0% (Deficit Zone)",
+                "modelWeight": f"{int(item['weight'] * 100)}% feature weight",
+                "explanation": f"Student scored {val}{unit}, which is below the minimum baseline for {sport_name}. Contributes 0% to competitive readiness.",
+            })
+        return breakdown
+
     remaining_pct = total_score
+    positive_items = [(idx, s) for idx, s in enumerate(raw_scores) if s[2] > 0]
+    allocated = [0] * len(raw_scores)
 
-    for i, (item, val, w_score) in enumerate(raw_scores):
-        if i == len(raw_scores) - 1:
-            part_pct = max(1, remaining_pct)
+    for i, (orig_idx, (item, val, w_score, norm)) in enumerate(positive_items):
+        if i == len(positive_items) - 1:
+            part = max(0, remaining_pct)
         else:
-            part_pct = max(1, int(round((w_score / sum_weighted) * total_score)))
-            remaining_pct -= part_pct
+            part = int(round((w_score / sum_weighted) * total_score))
+            remaining_pct -= part
+        allocated[orig_idx] = part
 
+    for idx, (item, val, w_score, norm) in enumerate(raw_scores):
+        part_pct = allocated[idx]
         unit = "s" if "sprint" in item["key"] or "shuttle" in item["key"] or "plank" in item["key"] else " cm" if "jump" in item["key"] or "height" in item["key"] or "flexibility" in item["key"] else " reps"
+
+        if norm <= 0:
+            label = "+0% (Deficit Zone)"
+            explanation = f"Student recorded {val}{unit}, which does not meet the minimum threshold for {sport_name}. Contributes 0%."
+        else:
+            label = f"+{part_pct}%"
+            explanation = f"Student recorded {val}{unit}, contributing +{part_pct}% toward {sport_name} readiness."
 
         breakdown.append({
             "component": item["name"],
             "recordedValue": f"{val}{unit}",
             "contribution": part_pct,
-            "contributionLabel": f"+{part_pct}%",
+            "contributionLabel": label,
             "modelWeight": f"{int(item['weight'] * 100)}% feature weight",
-            "explanation": f"Student scored {val}{unit}, which directly contributes +{part_pct}% to {sport_name} suitability.",
+            "explanation": explanation,
         })
 
     return breakdown
 
 
-def predict_sports(sports_model, data):
+def predict_sports(sports_model, data, fitness_threshold=None):
     age = float(data.get("age", 15))
     height = float(data.get("height", 170.0))
     weight = float(data.get("weight", 60.0))
@@ -209,26 +236,54 @@ def predict_sports(sports_model, data):
     ranked_indices = np.argsort(probabilities)[::-1]
     top_sports = []
 
+    fail_count = fitness_threshold.get("fail_count", 0) if fitness_threshold else 0
+    below_thresh = fitness_threshold.get("below_threshold", False) if fitness_threshold else False
+
     for rank, idx in enumerate(ranked_indices[:3], start=1):
         sport_name = str(classes[idx])
         prob = float(probabilities[idx])
-        score_pct = int(round(prob * 100))
+        raw_pct = int(round(prob * 100))
 
-        # Build white-box feature contribution breakdown
+        # Physiological Readiness Scaling:
+        # If student has critical physical deficits (e.g. 5+ failed tests, sprint/shuttle at 0/100),
+        # competitive sport readiness is 0% (deferred to remedial conditioning).
+        if below_thresh and fail_count >= 5:
+            score_pct = 0
+            readiness_status = "Specialization Deferred (Remedial Conditioning Required)"
+            rule = (
+                f"⚠️ Critical Athletic Deficit ({fail_count} tests failed, Speed/Endurance 0/100). "
+                "Competitive sport suitability is 0%. Student must complete Tier-1 Foundational Conditioning first."
+            )
+        elif below_thresh and fail_count >= 3:
+            scale_factor = max(0.10, 0.35 - (fail_count - 3) * 0.10)
+            score_pct = max(5, int(round(raw_pct * scale_factor)))
+            readiness_status = "Foundational Conditioning Recommended"
+            rule = (
+                f"⚠️ Fitness threshold not met ({fail_count} tests below baseline). "
+                f"Score adjusted from {raw_pct}% to {score_pct}%. Address foundational deficits before competitive sport training."
+            )
+        else:
+            score_pct = raw_pct
+            readiness_status = "Recommended Fit"
+            rule = f"Classified by Random Forest ML model ({round(prob * 100, 1)}% posterior probability)"
+
+        # Build white-box feature contribution breakdown using true scaled score
         feature_breakdown = compute_white_box_breakdown(sport_name, score_pct, values_dict)
 
-        top_factors = [f"{f['component'].split(' (')[0]} (+{f['contribution']}%)" for f in feature_breakdown[:2]]
+        top_factors = [f"{f['component'].split(' (')[0]} ({f['contributionLabel']})" for f in feature_breakdown[:2]]
         reason = f"Primary factors: {', '.join(top_factors)}"
 
         top_sports.append({
             "name": sport_name,
             "score": score_pct,
+            "rawScore": raw_pct,
             "confidence": round(prob, 4),
             "icon": SPORT_ICONS.get(sport_name, "🏅"),
             "rank": rank,
             "reason": reason,
+            "readinessStatus": readiness_status,
             "whiteBoxBreakdown": feature_breakdown,
-            "rule": f"Classified by Random Forest ML model ({round(prob * 100, 1)}% posterior probability)",
+            "rule": rule,
             "algorithm": "RandomForestClassifier (sports_recommendation_model.pkl)",
         })
 
@@ -289,22 +344,7 @@ def main():
 
         if os.path.exists(SPORTS_MODEL_PATH):
             sports_model = joblib.load(SPORTS_MODEL_PATH)
-            recommended_sports = predict_sports(sports_model, input_data)
-
-            # If student is below fitness threshold, scale down all sport scores
-            # to make it clear these are aspirational, not current-readiness scores
-            if fitness_threshold["below_threshold"]:
-                for sport in recommended_sports:
-                    original = sport["score"]
-                    sport["score"] = max(5, int(round(original * 0.5)))
-                    sport["rule"] = (
-                        f"⚠️ Fitness threshold not met — score scaled from {original}% to {sport['score']}%. "
-                        "Improve foundational fitness before targeting this sport."
-                    )
-                    if sport.get("whiteBoxBreakdown"):
-                        for comp in sport["whiteBoxBreakdown"]:
-                            comp["contribution"] = max(1, int(comp["contribution"] * 0.5))
-                            comp["contributionLabel"] = f"+{comp['contribution']}%"
+            recommended_sports = predict_sports(sports_model, input_data, fitness_threshold)
 
         output = {
             "predicted_fitness_level": fitness_result["predicted_fitness_level"],

@@ -213,76 +213,210 @@ function buildWhiteBoxExplanation(assessment, modelInput, prediction) {
 }
 
 function buildTrainingPlan(assessment, modelInput) {
+  const strengthScore = Number(modelInput.strength_score ?? 50);
+  const enduranceScore = Number(modelInput.endurance_score ?? 50);
+  const speedScore = Number(modelInput.speed_agility_score ?? 50);
+  const flexScore = Number(modelInput.flexibility_score ?? 50);
+
+  const compositeScore = Math.round((strengthScore + enduranceScore + speedScore + flexScore) / 4);
+  const sprint = Number(assessment.sprint ?? 8.0);
+  const shuttle = Number(assessment.shuttle ?? 12.0);
+  const pushups = Number(assessment.pushups ?? 20);
+  const plank = Number(assessment.plank ?? 45);
+
+  const isCriticalDeficit = compositeScore < 35 || sprint > 11.5 || shuttle > 14.5 || pushups < 8 || plank < 15;
+  const isHighPerformer = compositeScore >= 75 && sprint <= 7.2 && shuttle <= 10.0;
+
+  if (isCriticalDeficit) {
+    // ════════════ TIER 1: FOUNDATIONAL REMEDIAL CONDITIONING PROTOCOL ════════════
+    // Specifically tailored for students with severe physical deficits (e.g. 0/100 speed/endurance).
+    // Replaces inadequate 60-75 min/wk with scientifically structured 180-200 min/wk progressive conditioning.
+    const focusAreas = [
+      {
+        key: "aerobic_foundation",
+        name: "Cardiovascular Aerobic Base (Remedial)",
+        score: enduranceScore,
+        current: `${assessment.shuttle}s shuttle-run (Endurance Score: ${enduranceScore}/100)`,
+        goal: "Develop basic mitochondrial capacity and cardiovascular stamina safely without cardiac distress.",
+        sessions: [
+          "10-min progressive brisk walking warm-up (RPE 3–4/10)",
+          "8–10 rounds: 2 minutes brisk walking + 30 seconds light jog (strictly conversational pace)",
+          "5-minute cool-down walking + deep diaphragmatic recovery breathing",
+        ],
+        safety: "Do NOT attempt continuous maximal sprinting. Maintain conversational pace; immediately pause if lightheaded.",
+      },
+      {
+        key: "regressed_strength",
+        name: "Regressed Calisthenics & Trunk Stability",
+        score: strengthScore,
+        current: `${assessment.pushups} push-ups, ${assessment.plank}s plank (Strength Score: ${strengthScore}/100)`,
+        goal: "Build fundamental joint stability and upper-body pushing foundation using regressed bodyweight leverage.",
+        sessions: [
+          "Incline wall or bench push-ups: 3 sets of 5–8 controlled reps (do not attempt floor push-ups yet)",
+          "Elevated knee-supported planks: 3 sets of 10–15 seconds with neutral spine",
+          "Chair-assisted bodyweight squats: 3 sets of 8–10 reps focusing on knee alignment and full hip extension",
+        ],
+        safety: "Prioritize strict spinal alignment over rep counts. Stop immediately upon form breakdown.",
+      },
+      {
+        key: "motor_mobility",
+        name: "Fundamental Motor Skills & Joint Mobility",
+        score: flexScore,
+        current: `${assessment.flexibility} cm Sit-and-Reach mobility`,
+        goal: "Restore hip flexor and hamstring compliance to prevent postural injury during gait.",
+        sessions: [
+          "5-minute dynamic joint mobility (ankle circles, pelvic tilts, arm rotations)",
+          "2 × 25s supported hamstring and calf stretch per leg",
+          "2 × 20s kneeling hip flexor stretch with upright torso",
+        ],
+        safety: "Never force or bounce stretches; hold at comfortable stretch sensation without joint pain.",
+      },
+    ];
+
+    return {
+      planVersion: "remedial-v2",
+      tier: "Tier-1 Foundational Remedial Conditioning Protocol",
+      targetVolume: "180–200 minutes / week (Khelo India Remedial Standard)",
+      frequency: "4–5 coach-guided sessions per week + daily active physical literacy (Target: 180–225 min/week)",
+      duration: "6 weeks foundational phase, then reassess with Khelo India standard battery.",
+      focusAreas,
+      weeklySchedule: [
+        { day: "Session A (Monday)", activity: "Low-Impact Aerobic Foundation & Walk-Jog Intervals (2 min walk / 30s jog × 8 rounds)", duration: "40 minutes" },
+        { day: "Session B (Tuesday)", activity: "Regressed Calisthenics & Postural Core (Incline push-ups, assisted squats, knee planks)", duration: "35 minutes" },
+        { day: "Session C (Thursday)", activity: "Active Recovery, Joint Mobility & Breathing Mechanics (Dynamic stretching, pelvic stability)", duration: "35 minutes" },
+        { day: "Session D (Friday)", activity: "Cardiovascular Base Building & Steady Pacing (Brisk incline walking & steady aerobic pacing)", duration: "40 minutes" },
+        { day: "Session E (Saturday)", activity: "Motor Coordination, Footwork Balance Drills & Light Active Play", duration: "30 minutes" },
+      ],
+      coachFeedback: "",
+      status: "draft",
+      disclaimer:
+        "Tier-1 Remedial Protocol: This student demonstrates significant foundational deficits. High-intensity sport drills are contraindicated until aerobic and postural capacity are restored through progressive low-impact volume.",
+    };
+  }
+
+  if (isHighPerformer) {
+    // ════════════ TIER 3: ADVANCED ATHLETIC SPECIALIZATION PROTOCOL ════════════
+    const focusAreas = [
+      {
+        key: "speed_power",
+        name: "Maximal Acceleration & Explosive Power",
+        score: speedScore,
+        current: `${assessment.sprint}s sprint, ${assessment.broadJump} cm broad jump`,
+        goal: "Maximize rate of force development and peak velocity mechanics.",
+        sessions: [
+          "6 × 20 m flying sprint accelerations with full 90-second recovery",
+          "4 sets of 5 box jumps with stick landing mechanics",
+          "Contrast plyometrics: Jump squats directly into short bounding",
+        ],
+        safety: "Ensure full neural recovery between sprint reps to train true maximal velocity.",
+      },
+      {
+        key: "anaerobic_conditioning",
+        name: "High-Intensity Anaerobic Capacity",
+        score: enduranceScore,
+        current: `${assessment.shuttle}s shuttle-run`,
+        goal: "Improve lactate clearance and multi-directional change-of-direction repeatability.",
+        sessions: [
+          "Pro-Agility 5-10-5 shuttle drills × 5 repetitions",
+          "Tabata intervals: 20s max effort sprint / 10s rest × 8 rounds",
+          "Sport-specific footwork reactive agility drills",
+        ],
+        safety: "Perform high-intensity change-of-direction only when athlete is fully rested and warmed up.",
+      },
+    ];
+
+    return {
+      planVersion: "advanced-v2",
+      tier: "Tier-3 Athletic Specialization Protocol",
+      targetVolume: "200–240 minutes / week",
+      frequency: "4–5 high-intensity sessions per week",
+      duration: "4 weeks, then advance sport-specific conditioning phase.",
+      focusAreas,
+      weeklySchedule: [
+        { day: "Session A (Monday)", activity: "Maximal Acceleration Mechanics & Takeoff Power", duration: "45 minutes" },
+        { day: "Session B (Tuesday)", activity: "Multi-Directional Reactive Agility & Core Transfers", duration: "50 minutes" },
+        { day: "Session C (Thursday)", activity: "Anaerobic Lactic Interval Conditioning & Tempo Sprints", duration: "45 minutes" },
+        { day: "Session D (Friday)", activity: "Explosive Plyometrics & Upper-Body Power Complex", duration: "50 minutes" },
+        { day: "Session E (Saturday)", activity: "Competitive Match-Simulation & Sport Skill Integration", duration: "45 minutes" },
+      ],
+      coachFeedback: "",
+      status: "draft",
+      disclaimer: "High-intensity athletic protocol. Periodize recovery to prevent overtraining.",
+    };
+  }
+
+  // ════════════ TIER 2: DEVELOPMENTAL PHYSICAL CONDITIONING PROTOCOL (AVERAGE PERFORMER) ════════════
   const focusOptions = [
     {
       key: "strength",
       name: "Strength and core",
-      score: modelInput.strength_score,
+      score: strengthScore,
       current: `${assessment.pushups} push-ups, ${assessment.situps} sit-ups, ${assessment.plank}s plank`,
-      goal: "Build controlled trunk and upper-body endurance.",
+      goal: "Build controlled trunk stability and muscular endurance.",
       sessions: [
-        "2 sets of 6–10 incline or standard push-ups",
-        "2 sets of 20–30 second planks",
-        "2 sets of 8–12 bodyweight squats",
+        "3 sets of 8–12 standard or incline push-ups",
+        "3 sets of 30–45 second planks",
+        "3 sets of 12–15 bodyweight squats",
       ],
-      safety: "Use controlled form; stop for pain and let the coach adjust the variation.",
+      safety: "Maintain core bracing; do not let hips sag during push-ups or planks.",
     },
     {
       key: "endurance",
-      name: "Endurance",
-      score: modelInput.endurance_score,
+      name: "Endurance & Stamina",
+      score: enduranceScore,
       current: `${assessment.shuttle}s shuttle-run result`,
-      goal: "Improve comfortable sustained movement and recovery.",
+      goal: "Improve sustained aerobic pacing and multi-directional recovery.",
       sessions: [
-        "5-minute easy warm-up",
-        "6 rounds: 1 minute easy jog + 1 minute walk",
-        "3-minute cool-down walk",
+        "5-minute dynamic warm-up",
+        "8 rounds: 90 seconds steady jog + 60 seconds walking recovery",
+        "5-minute cool-down walk and stretching",
       ],
-      safety: "Keep the effort conversational; pause for dizziness, pain, or unusual breathlessness.",
+      safety: "Keep effort at moderate intensity (RPE 6/10); hydrate between rounds.",
     },
     {
       key: "speed",
       name: "Speed and agility",
-      score: modelInput.speed_agility_score,
+      score: speedScore,
       current: `${assessment.sprint}s sprint result`,
-      goal: "Develop acceleration, deceleration, and movement technique.",
+      goal: "Develop acceleration, deceleration mechanics, and foot speed.",
       sessions: [
         "5-minute dynamic warm-up",
-        "4 × 10 m controlled acceleration drills",
-        "3 × 20 second change-of-direction drills with full walking recovery",
+        "5 × 15 m acceleration sprints with 60s walk-back recovery",
+        "4 × 15s cone-shuttle agility drills",
       ],
-      safety: "Prioritize landing and turning technique; do not train at maximal speed when fatigued.",
+      safety: "Prioritize low center-of-gravity during deceleration.",
     },
     {
       key: "flexibility",
       name: "Mobility and flexibility",
-      score: modelInput.flexibility_score,
+      score: flexScore,
       current: `${assessment.flexibility} cm flexibility result`,
-      goal: "Improve comfortable range of motion for movement quality.",
+      goal: "Improve movement range and postural symmetry.",
       sessions: [
-        "5-minute dynamic mobility warm-up",
-        "2 × 20 second hamstring stretch per side",
-        "2 × 20 second hip-flexor stretch per side",
+        "Dynamic mobility routine: leg swings, inchworms, thoracic twists",
+        "3 × 20s static stretch: hamstrings, quadriceps, hip flexors",
       ],
-      safety: "Stretch gently without bouncing; never force a range of motion.",
+      safety: "Stretch gently without bouncing; hold steady at mild tension.",
     },
   ];
 
   const focusAreas = focusOptions.sort((a, b) => a.score - b.score).slice(0, 3);
   return {
-    planVersion: "ml-v2",
-    frequency: "3 coach-supervised sessions per week, with at least one rest day between similar sessions.",
-    duration: "4 weeks, then reassess with the same fitness battery.",
+    planVersion: "developmental-v2",
+    tier: "Tier-2 Developmental Conditioning Protocol",
+    targetVolume: "150–170 minutes / week",
+    frequency: "4 sessions per week (Target: 150–170 min/week)",
+    duration: "4 weeks, then reassess with Khelo India standard battery.",
     focusAreas,
     weeklySchedule: [
-      { day: "Session A", activity: `${focusAreas[0].name} + easy mobility`, duration: "20–25 minutes" },
-      { day: "Session B", activity: `${focusAreas[1].name} + ${focusAreas[2].name}`, duration: "20–25 minutes" },
-      { day: "Session C", activity: "Repeat Session A at comfortable effort and record completion", duration: "20–25 minutes" },
+      { day: "Session A (Monday)", activity: `${focusAreas[0].name} + Dynamic Mobility`, duration: "40 minutes" },
+      { day: "Session B (Tuesday)", activity: `${focusAreas[1].name} + Core Activation`, duration: "40 minutes" },
+      { day: "Session C (Thursday)", activity: `${focusAreas[2].name} + Interval Pacing`, duration: "40 minutes" },
+      { day: "Session D (Friday)", activity: "Comprehensive Full-Body Functional Circuit", duration: "35 minutes" },
     ],
     coachFeedback: "",
     status: "draft",
-    disclaimer:
-      "This is a general school-fitness plan, not medical advice. A coach must adapt it for injury, disability, health concerns, equipment, and the student’s response.",
+    disclaimer: "Standard school-fitness development plan. Coach should adapt intensity based on student recovery.",
   };
 }
 

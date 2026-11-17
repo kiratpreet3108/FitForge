@@ -185,10 +185,16 @@ export function RecommendationPage({ assessment, onBack, onReviewSaved }) {
           <div className="rec-kpi-card primary-sport-kpi">
             <span className="rec-kpi-label">🏆 Primary Sport Suitability</span>
             <strong className="rec-kpi-val sport-highlight">
-              {primarySportName}
+              {belowThreshold && (fitnessThreshold?.fail_count >= 3 || topSports[0]?.score <= 10)
+                ? "Foundational Conditioning"
+                : primarySportName}
             </strong>
             <span className="rec-kpi-sub">
-              {decision === "override" ? "Coach Directed Specialization" : `Top Algorithmic Match (${topSports[0]?.score || 0}%)`}
+              {decision === "override"
+                ? "Coach Directed Specialization"
+                : belowThreshold && (fitnessThreshold?.fail_count >= 3 || topSports[0]?.score <= 10)
+                  ? "Sport Specialization Deferred (0% Readiness)"
+                  : `Top Algorithmic Match (${topSports[0]?.score || 0}%)`}
             </span>
           </div>
 
@@ -215,7 +221,7 @@ export function RecommendationPage({ assessment, onBack, onReviewSaved }) {
                 {fitnessThreshold.reasons?.map((r, i) => <li key={i}>{r}</li>)}
               </ul>
               <span className="rec-alert-note">
-                📌 Sport match percentages below have been <strong>scaled down by 50%</strong> to reflect current baseline readiness.
+                📌 Physical battery scores show critical foundational deficits. Competitive sport specialization is <strong>deferred (0% readiness)</strong>. Focus on Tier-1 Remedial Conditioning before sport assignment.
               </span>
             </div>
           </div>
@@ -245,23 +251,33 @@ export function RecommendationPage({ assessment, onBack, onReviewSaved }) {
 
             <div className="wb-sports-list">
               {topSports.map((sport, idx) => (
-                <div className={`wb-sport-card ${idx === 0 ? "wb-sport-top" : ""}`} key={sport.name}>
+                <div className={`wb-sport-card ${idx === 0 && sport.score > 10 ? "wb-sport-top" : ""}`} key={sport.name}>
                   <div className="wb-sport-header">
                     <span className="wb-sport-icon">{sport.icon}</span>
                     <div className="wb-sport-title">
                       <strong>{sport.name}</strong>
-                      {idx === 0 && <span className="wb-rank-badge">🥇 Best Match</span>}
-                      {idx === 1 && <span className="wb-rank-badge wb-rank-2">🥈 Strong Fit</span>}
-                      {idx === 2 && <span className="wb-rank-badge wb-rank-3">🥉 Good Fit</span>}
+                      {sport.score === 0 ? (
+                        <span className="wb-rank-badge" style={{ background: "#fee2e2", color: "#991b1b" }}>
+                          ⚠️ Specialization Deferred (0%)
+                        </span>
+                      ) : idx === 0 ? (
+                        <span className="wb-rank-badge">🥇 Best Match</span>
+                      ) : idx === 1 ? (
+                        <span className="wb-rank-badge wb-rank-2">🥈 Strong Fit</span>
+                      ) : (
+                        <span className="wb-rank-badge wb-rank-3">🥉 Good Fit</span>
+                      )}
                     </div>
                     <div className="wb-total-score">
-                      <span className="wb-score-num">{sport.score}%</span>
+                      <span className="wb-score-num" style={{ color: sport.score === 0 ? "#dc2626" : "#2563eb" }}>
+                        {sport.score}%
+                      </span>
                       <span className="wb-score-label">Overall Match</span>
                     </div>
                   </div>
 
                   <div className="wb-total-bar-wrap">
-                    <div className="wb-total-bar" style={{ width: `${Math.min(sport.score, 100)}%` }} />
+                    <div className="wb-total-bar" style={{ width: `${Math.min(sport.score, 100)}%`, background: sport.score === 0 ? "#ef4444" : "linear-gradient(90deg, #3b82f6, #06b6d4)" }} />
                   </div>
 
                   {sport.whiteBoxBreakdown && sport.whiteBoxBreakdown.length > 0 ? (
@@ -276,10 +292,18 @@ export function RecommendationPage({ assessment, onBack, onReviewSaved }) {
                           <div className="wb-bar-wrap">
                             <div
                               className="wb-bar-fill"
-                              style={{ width: `${Math.min((item.contribution / sport.score) * 100, 100)}%` }}
+                              style={{
+                                width: sport.score > 0 ? `${Math.min((item.contribution / sport.score) * 100, 100)}%` : "0%",
+                                background: item.contribution > 0 ? "#3b82f6" : "#cbd5e1",
+                              }}
                             />
                           </div>
-                          <span className="wb-contribution">{item.contributionLabel}</span>
+                          <span
+                            className="wb-contribution"
+                            style={{ color: item.contribution > 0 ? "#16a34a" : "#dc2626", fontSize: "11px" }}
+                          >
+                            {item.contributionLabel}
+                          </span>
                           <span className="wb-weight">{item.modelWeight}</span>
                         </div>
                       ))}
