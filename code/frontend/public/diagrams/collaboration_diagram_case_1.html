@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+body { font-family: sans-serif; background: white; margin: 0; padding: 30px; display: inline-block; }
+.mermaid { display: flex; justify-content: center; }
+</style>
+</head>
+<body>
+<div class="mermaid">
+flowchart LR
+    C[1: Coach] ---|1: submitMetrics()| UI[2: AssessmentUI]
+    UI ---|2: postAssessment()| API[3: API_Gateway]
+    API ---|3: validateSession()| AUTH[4: AuthController]
+    API ---|4: fetchNorms()| DB[(5: DatabaseEngine)]
+    API ---|5: runInference()| ML[6: MLInferenceBridge]
+    ML ---|6: spawnPython()| PY[7: PythonEngine]
+    API ---|7: persistAssessment()| DB
+    UI ---|8: displayResults()| C
+
+</div>
+<script>
+mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    themeVariables: {
+        primaryColor: '#e0f2fe',
+        primaryBorderColor: '#0284c7',
+        primaryTextColor: '#0f172a',
+        lineColor: '#475569',
+        secondaryColor: '#f1f5f9',
+        tertiaryColor: '#ffffff'
+    }
+});
+</script>
+</body>
+</html>

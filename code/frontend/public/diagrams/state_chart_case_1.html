@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+body { font-family: sans-serif; background: white; margin: 0; padding: 30px; display: inline-block; }
+.mermaid { display: flex; justify-content: center; }
+</style>
+</head>
+<body>
+<div class="mermaid">
+stateDiagram-v2
+    [*] --> Draft : Coach initiates assessment entry
+    Draft --> IncompleteValidation : Metric missing or out-of-range
+    IncompleteValidation --> Draft : Correct input field
+    Draft --> Submitted : All 7 tests valid & submitted
+    
+    state Submitted {
+        [*] --> NormalizingFeatures
+        NormalizingFeatures --> MLProcessing : Standardized vector ready
+        MLProcessing --> ZeroDeficitAttribution : Probabilities calculated
+        ZeroDeficitAttribution --> [*] : Diagnostic bundle ready
+    }
+    
+    Submitted --> PendingReview : Diagnostic saved to database
+    PendingReview --> ApprovedDirect : Coach clicks 'Approve ML Guidance'
+    PendingReview --> Overridden : Coach inputs override & justification
+    
+    state Overridden {
+        [*] --> ValidatingJustification
+        ValidatingJustification --> GeneratingRemedialPlan : Justification >= 15 chars
+        GeneratingRemedialPlan --> LoggingAuditTrail : Plan synthesized
+        LoggingAuditTrail --> [*] : Override finalized
+    }
+    
+    ApprovedDirect --> PublishedDossier : Published to Student Portal
+    Overridden --> PublishedDossier : Published to Student Portal
+    PublishedDossier --> Archived : Superseded by subsequent semester
+    Archived --> [*]
+
+</div>
+<script>
+mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    themeVariables: {
+        primaryColor: '#e0f2fe',
+        primaryBorderColor: '#0284c7',
+        primaryTextColor: '#0f172a',
+        lineColor: '#475569',
+        secondaryColor: '#f1f5f9',
+        tertiaryColor: '#ffffff'
+    }
+});
+</script>
+</body>
+</html>

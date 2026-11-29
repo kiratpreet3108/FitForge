@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+body { font-family: sans-serif; background: white; margin: 0; padding: 30px; display: inline-block; }
+.mermaid { display: flex; justify-content: center; }
+</style>
+</head>
+<body>
+<div class="mermaid">
+flowchart TD
+    subgraph Client_Node ["Client Workstation Node <<device>>"]
+        subgraph Browser_Env ["Web Browser Runtime <<execution environment>>"]
+            App_Bundle["<<artifact>><br/><b>FitForge Frontend Bundle</b><br/>(React 18, Vite, Tailwind CSS, Lucide Icons)"]
+        end
+    end
+
+    subgraph Server_Node ["Production Server / Container Host <<device>>"]
+        subgraph Docker_Engine ["Docker Container Environment <<execution environment>>"]
+            subgraph Node_Container ["Container: fitforge-web-api"]
+                Node_Runtime["<<execution environment>><br/><b>Node.js v20.x Runtime</b>"]
+                Express_App["<<artifact>><br/><b>server.js & Express API Gateway</b><br/>(Port: 5000)"]
+                Node_Runtime --- Express_App
+                
+                subgraph Py_Env ["Virtual Environment: py310-ml"]
+                    Py_Runtime["<<execution environment>><br/><b>Python 3.10+ Runtime</b>"]
+                    ML_Script["<<artifact>><br/><b>model_predict.py</b><br/>(scikit-learn, numpy)"]
+                    Py_Runtime --- ML_Script
+                end
+                
+                Express_App -->|Child Process IPC Pipe| Py_Runtime
+            end
+
+            subgraph Persistent_Storage ["Host Volume Mount <<storage>>"]
+                SQLite_Instance["<<artifact>><br/><b>fitforge.db</b><br/>(SQLite 3.42+ Storage File)"]
+            end
+
+            Express_App -->|better-sqlite3 Driver| SQLite_Instance
+        end
+    end
+
+    Browser_Env -->|HTTPS / WSS on Port 5173 / 443| Express_App
+
+</div>
+<script>
+mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    themeVariables: {
+        primaryColor: '#e0f2fe',
+        primaryBorderColor: '#0284c7',
+        primaryTextColor: '#0f172a',
+        lineColor: '#475569',
+        secondaryColor: '#f1f5f9',
+        tertiaryColor: '#ffffff'
+    }
+});
+</script>
+</body>
+</html>

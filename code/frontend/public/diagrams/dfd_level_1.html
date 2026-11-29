@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+body { font-family: sans-serif; background: white; margin: 0; padding: 30px; display: inline-block; }
+.mermaid { display: flex; justify-content: center; }
+</style>
+</head>
+<body>
+<div class="mermaid">
+flowchart TD
+    Coach["Coach"]
+    Student["Student"]
+    Admin["Administrator"]
+
+    P1(("1.0<br/>Authentication &<br/>Role Validation"))
+    P2(("2.0<br/>Fitness Battery<br/>Ingestion & Norming"))
+    P3(("3.0<br/>ML Classification &<br/>Deficit Gating"))
+    P4(("4.0<br/>Coach Adjudication<br/>& Plan Synthesis"))
+    P5(("5.0<br/>Dossier Generation<br/>& Simulation Engine"))
+
+    D1[("D1: Users & Credentials")]
+    D2[("D2: Student Master Profiles")]
+    D3[("D3: National Khelo India Standards")]
+    D4[("D4: Assessment Records")]
+    D5[("D5: Recommendations & Overrides")]
+    D6[("D6: Audit Trail Logs")]
+
+    Coach -->|Login Credentials| P1
+    Student -->|Roll Number STU-XXXX| P1
+    Admin -->|Admin Credentials| P1
+    P1 <-->|Verify Credential Hashes| D1
+    P1 -->|Authenticated Session Token| Coach
+    P1 -->|Authenticated Student Session| Student
+
+    Coach -->|Raw Metric Entries| P2
+    P2 <-->|Fetch Student Age/Gender| D2
+    P2 <-->|Fetch Benchmark Percentiles| D3
+    P2 -->|Standardized Assessment Vector| D4
+    P2 -->|Normalized Feature Vector| P3
+
+    P3 -->|Evaluate Model Weights| P3
+    P3 -->|Raw Model Probabilities & Deficit Gaps| D5
+    P3 -->|Diagnostic Summary| Coach
+
+    Coach -->|Approval / Override & Justification| P4
+    P4 -->|Write Final Approved Recommendation| D5
+    P4 -->|Write Action Stamp| D6
+    P4 -->|Prescribed 180-200 min/wk Plan| D5
+
+    Student -->|Request Dossier / What-If Slider Values| P5
+    P5 <-->|Read Historical Performance & Plan| D4
+    P5 <-->|Read Approved Recommendation| D5
+    P5 -->|Interactive Dossier & Delta Cards| Student
+
+</div>
+<script>
+mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    themeVariables: {
+        primaryColor: '#e0f2fe',
+        primaryBorderColor: '#0284c7',
+        primaryTextColor: '#0f172a',
+        lineColor: '#475569',
+        secondaryColor: '#f1f5f9',
+        tertiaryColor: '#ffffff'
+    }
+});
+</script>
+</body>
+</html>

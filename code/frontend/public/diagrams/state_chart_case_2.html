@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+body { font-family: sans-serif; background: white; margin: 0; padding: 30px; display: inline-block; }
+.mermaid { display: flex; justify-content: center; }
+</style>
+</head>
+<body>
+<div class="mermaid">
+stateDiagram-v2
+    [*] --> Registered : Student enrolled with Roll Number (STU-XXXX)
+    Registered --> BaselineEvaluated : First Khelo India battery recorded
+    BaselineEvaluated --> DeficitGated : Critical metrics evaluated
+    
+    state DeficitGated {
+        [*] --> CheckZeroDeficit
+        CheckZeroDeficit --> DirectQualified : Deficit == 0%
+        CheckZeroDeficit --> RemedialPrescribed : Deficit > 0%
+    }
+    
+    DirectQualified --> SchoolSquadSelected : Selected for primary team
+    RemedialPrescribed --> ActiveConditioning : Enrolled in 180-200 min/wk regimen
+    ActiveConditioning --> ReEvaluating : Re-test at end of 6-week cycle
+    ReEvaluating --> DirectQualified : Deficit eliminated (Delta > 0)
+    ReEvaluating --> ActiveConditioning : Deficit persists (Adjust drills)
+    SchoolSquadSelected --> AdvancedDevelopment : State / National scouting
+    AdvancedDevelopment --> AlumniArchived : Graduation from institution
+    AlumniArchived --> [*]
+
+</div>
+<script>
+mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    themeVariables: {
+        primaryColor: '#e0f2fe',
+        primaryBorderColor: '#0284c7',
+        primaryTextColor: '#0f172a',
+        lineColor: '#475569',
+        secondaryColor: '#f1f5f9',
+        tertiaryColor: '#ffffff'
+    }
+});
+</script>
+</body>
+</html>
