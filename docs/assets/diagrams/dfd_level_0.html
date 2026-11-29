@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family: 'Inter', sans-serif;
+    background: #ffffff;
+    margin: 0;
+    padding: 30px;
+    display: inline-block;
+    min-width: 900px;
+}
+.mermaid {
+    display: flex;
+    justify-content: center;
+}
+.mermaid svg {
+    font-size: 15px !important;
+}
+</style>
+</head>
+<body>
+<div class="mermaid">
+flowchart LR
+    CoachEntity["Coach / PE Teacher"]
+    StudentEntity["Student Athlete / Parent"]
+    AdminEntity["School Administrator"]
+    
+    SystemProcess(("0.0 <br/><b>FitForge System</b><br/>Talent Identification &<br/>Remedial Prescription"))
+    
+    CoachEntity -->|Raw Fitness Battery Metrics, Coach Overrides, Custom Drills| SystemProcess
+    SystemProcess -->|ML Suitability Cards, Zero-Deficit Diagnostics, Audit Status| CoachEntity
+    
+    StudentEntity -->|Student Roll Number (STU-XXXX), What-If Metric Changes| SystemProcess
+    SystemProcess -->|Athletic Dossier, Benchmark Percentiles, 180-200min Workout Plan| StudentEntity
+    
+    AdminEntity -->|Roster CSV Uploads, Academic Cohorts, Standard Thresholds| SystemProcess
+    SystemProcess -->|Departmental Analytics, Longitudinal Talent Distribution Reports| AdminEntity
+
+</div>
+<script>
+mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+        fontSize: '15px',
+        fontFamily: 'Inter, sans-serif',
+        primaryColor: '#e0f2fe',
+        primaryBorderColor: '#0284c7',
+        primaryTextColor: '#0f172a',
+        lineColor: '#334155',
+        secondaryColor: '#f8fafc',
+        tertiaryColor: '#ffffff'
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family: 'Inter', sans-serif;
+    background: #ffffff;
+    margin: 0;
+    padding: 30px;
+    display: inline-block;
+    min-width: 900px;
+}
+.mermaid {
+    display: flex;
+    justify-content: center;
+}
+.mermaid svg {
+    font-size: 15px !important;
+}
+</style>
+</head>
+<body>
+<div class="mermaid">
+flowchart LR
+    subgraph Decomposed_P3 ["Decomposition of Process 3.0: ML Diagnostic Core"]
+        P31(("3.1<br/>Feature Vector<br/>Standardization"))
+        P32(("3.2<br/>Multi-Sport<br/>Inference Engine"))
+        P33(("3.3<br/>Zero-Deficit<br/>Attribution Analyzer"))
+    end
+
+    InVector["Normalized Feature Vector (from P2.0)"] --> P31
+    D3Norms[("D3: Khelo India Standards")] <-->|Age/Gender Baseline Cutoffs| P31
+
+    P31 -->|Scaled Standardized Vector| P32
+    P32 -->|10-Sport Probability Distribution| P33
+    P31 -->|Z-Score Deviation Array| P33
+
+    P33 -->|Primary Deficit Gap %, Qualification Flags| OutResults["Diagnostic Output (to D5 & P4.0)"]
+
+</div>
+<script>
+mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+        fontSize: '15px',
+        fontFamily: 'Inter, sans-serif',
+        primaryColor: '#e0f2fe',
+        primaryBorderColor: '#0284c7',
+        primaryTextColor: '#0f172a',
+        lineColor: '#334155',
+        secondaryColor: '#f8fafc',
+        tertiaryColor: '#ffffff'
+    }
+});
+</script>
+</body>
+</html>

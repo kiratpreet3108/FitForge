@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family: 'Inter', sans-serif;
+    background: #ffffff;
+    margin: 0;
+    padding: 30px;
+    display: inline-block;
+    min-width: 900px;
+}
+.mermaid {
+    display: flex;
+    justify-content: center;
+}
+.mermaid svg {
+    font-size: 15px !important;
+}
+</style>
+</head>
+<body>
+<div class="mermaid">
+flowchart TD
+    subgraph FitForge_Boundary ["FitForge Platform Boundary"]
+        UC1(["UC-01: Authenticate via Credentials / Roll No"])
+        UC2(["UC-02: Record Khelo India Fitness Battery"])
+        UC3(["UC-03: Compute Age/Gender Benchmark Percentiles"])
+        UC4(["UC-04: Generate ML Sport Recommendation & Deficit Gap"])
+        UC5(["UC-05: Review & Modify Guidance (Coach Override)"])
+        UC6(["UC-06: Prescribe 180-200 min/wk Remedial Plan"])
+        UC7(["UC-07: View Student Athletic Dossier & History"])
+        UC8(["UC-08: Execute 'What-If' Metric Sensitivity Simulation"])
+        UC9(["UC-09: Export Official Performance Summary (PDF/JSON)"])
+        UC10(["UC-10: Manage School Rosters & Cohorts"])
+
+        UC2 -.->|"<<includes>>"| UC1
+        UC3 -.->|"<<includes>>"| UC2
+        UC4 -.->|"<<includes>>"| UC3
+        UC5 -.->|"<<extends>>"| UC4
+        UC6 -.->|"<<extends>>"| UC5
+        UC7 -.->|"<<includes>>"| UC1
+        UC8 -.->|"<<extends>>"| UC7
+        UC9 -.->|"<<extends>>"| UC7
+        UC10 -.->|"<<includes>>"| UC1
+    end
+
+    Coach["👤 Coach / PE Teacher"]
+    Student["👤 Student Athlete"]
+    Parent["👤 Parent / Guardian"]
+    Admin["👤 School Administrator"]
+    MLEngine["⚙️ ML Engine Subsystem"]
+
+    Coach --> UC1
+    Coach --> UC2
+    Coach --> UC5
+    Coach --> UC6
+    Coach --> UC7
+    Coach --> UC9
+
+    Student --> UC1
+    Student --> UC7
+    Student --> UC8
+
+    Parent --> UC1
+    Parent --> UC7
+
+    Admin --> UC1
+    Admin --> UC10
+
+    UC4 --- MLEngine
+
+</div>
+<script>
+mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+        fontSize: '15px',
+        fontFamily: 'Inter, sans-serif',
+        primaryColor: '#e0f2fe',
+        primaryBorderColor: '#0284c7',
+        primaryTextColor: '#0f172a',
+        lineColor: '#334155',
+        secondaryColor: '#f8fafc',
+        tertiaryColor: '#ffffff'
+    }
+});
+</script>
+</body>
+</html>
