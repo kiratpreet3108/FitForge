@@ -19,7 +19,7 @@ export function calculateSportRecommendations(assessment) {
       score: 44,
       reason: "Primary factors: Sprint Acceleration (+21%), Explosive Broad Jump (+15%)",
       algorithm: "Random Forest ML Classifier (sports_recommendation_model.pkl)",
-      rule: "White-box additive feature attribution",
+      rule: "Additive transparent feature attribution",
       whiteBoxBreakdown: [
         {
           component: "Sprint Acceleration (50m Sprint)",
@@ -53,7 +53,7 @@ export function calculateSportRecommendations(assessment) {
       score: 36,
       reason: "Primary factors: Agility & Footwork (+18%), Sprint Speed (+11%)",
       algorithm: "Random Forest ML Classifier (sports_recommendation_model.pkl)",
-      rule: "White-box additive feature attribution",
+      rule: "Additive transparent feature attribution",
       whiteBoxBreakdown: [
         {
           component: "Agility & Direction Change (Shuttle Run)",
@@ -87,7 +87,7 @@ export function calculateSportRecommendations(assessment) {
       score: 28,
       reason: "Primary factors: Vertical Jump Power (+15%), Agility (+8%)",
       algorithm: "Random Forest ML Classifier (sports_recommendation_model.pkl)",
-      rule: "White-box additive feature attribution",
+      rule: "Additive transparent feature attribution",
       whiteBoxBreakdown: [
         {
           component: "Vertical & Broad Jump (Explosion)",

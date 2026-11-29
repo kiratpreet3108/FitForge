@@ -141,11 +141,11 @@ export function generateFitnessReport(assessment) {
 
   y += 18;
 
-  // White-Box Sports Talent Attribution Table
+  // Transparent Sports Talent Attribution Table
   doc.setTextColor(...primaryBlue);
   doc.setFontSize(12);
   doc.setFont("helvetica", "bold");
-  doc.text("3. Transparent White-Box Sport Suitability Attribution", 14, y);
+  doc.text("3. Transparent Physiological Sport Suitability Attribution", 14, y);
   y += 5;
 
   doc.setFontSize(8);

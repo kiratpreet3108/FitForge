@@ -1,0 +1,12 @@
+node_modules
+dist
+.venv
+__pycache__
+*.pyc
+.git
+.github
+project-proposal
+project-report-final
+project-report-prototype-stage
+docs/site
+*.log

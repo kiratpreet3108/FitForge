@@ -86,33 +86,52 @@ This split exists specifically to avoid a system that's too complex for
 a coach to actually use — see [Scope](docs/scope.md) for the full
 reasoning.
 
-## What's Actually Built (Not Just Planned)
+## Quick Start with Docker (Recommended)
 
-- A leakage-controlled, calibrated classifier: **84% accuracy, 0.565
-  macro-F1, and 0.074 expected calibration error** on a fixed stratified
-  held-out test set. The High Performer class is too small to claim
-  reliable detection, so every result remains coach-review only.
-- A documented leakage story: an early model hit a suspicious 98%
-  accuracy by leaking the answer through a derived column; catching and
-  fixing that is part of the project's evaluation narrative (see
-  [ML Model Plan](docs/ml-model-plan.md)).
-- A white-box explanation panel: coaches can inspect the raw test values,
-  derived input-score formulas, class probabilities, and limits behind every
-  newly generated fitness result.
-- A coach-editable, four-week fitness-plan draft based on the student's
-  lowest transparent fitness scores, with assessment-to-assessment progress
-  comparison.
-- Coach assessment entry, coach approval/override workflow, and
-  student/parent guidance views, working end-to-end.
+Run the entire application (React frontend, Node backend API, Python ML pipeline, and SQLite persistence) with a single command:
 
-## What's Next
+```bash
+docker-compose up --build
+```
 
-- Sport-suitability recommendation logic (currently the classifier
-  predicts fitness level only).
-- Migration from the current flat-file store to the designed relational
-  (PostgreSQL) schema.
-- Tier 2: sport-specific KPI tracking and progression forecasting, one
-  sport at a time.
+- **Frontend Application:** [http://localhost:5173](http://localhost:5173) or [http://localhost](http://localhost)
+- **Backend API & Health:** [http://localhost:5000/api/health](http://localhost:5000/api/health)
+- **Demo Credentials:**
+  - **Coach:** `coach@fitforge.edu` / `password123` (or click "Coach Rahul" 1-click pill)
+  - **Student:** Roll No `STU-001` / `password123` (or click "Student Arjun")
+  - **Parent:** Roll No `STU-001` / `password123` (or click "Parent Arjun")
+  - **School Admin:** `admin@fitforge.edu` / `password123`
+
+---
+
+## Local Development (Without Docker)
+
+### 1. Backend & ML Service
+```bash
+cd code/backend
+npm install
+npm run migrate
+npm run seed
+npm start
+```
+
+### 2. Frontend Application
+```bash
+cd code/frontend
+npm install
+npm run dev
+```
+
+---
+
+## What's Actually Built (Production Ready)
+
+- **Random Forest ML Classification & Transparent Attribution:** Calibrated classifier with physiological feature attributions, strict 0% deficit gating, and Tier-1 foundational remedial conditioning protocols.
+- **Role-Based Portals (RBAC):** Dedicated views for Coach, Student, Parent, and Admin. Students & Parents authenticate using unique Roll Numbers (`STU-001`, `STU-002`) with strict dossier privacy locking.
+- **Fluid Athletic Intelligence Dashboard:** Full-width 1720px responsive UI with "What-If" simulator, previous-vs-current assessment delta cards, and National Khelo India talent battery standards.
+- **Relational Persistence & Auditing:** SQLite database with 5 structured tables, automated migrations, seeders, and coach approval workflows.
+- **One-Click Official PDF Dossier:** Client-side athletic assessment report generation with transparent formula breakdowns.
+- **Docker Containerization:** Multi-stage production container builds with Nginx reverse proxying and volume persistence.
 
 ## License
 

@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  # ===================================================
+  # Backend API & ML Model Service
+  # ===================================================
+  backend:
+    build:
+      context: ./code
+      dockerfile: backend/Dockerfile
+    container_name: fitforge-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - PYTHON_EXECUTABLE=/app/ml/.venv/bin/python3
+    volumes:
+      - fitforge-data:/app/backend/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5000/api/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # ===================================================
+  # Frontend React SPA with Nginx Reverse Proxy
+  # ===================================================
+  frontend:
+    build:
+      context: ./code/frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_BASE_URL=
+    container_name: fitforge-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  fitforge-data:
+    name: fitforge-sqlite-storage
