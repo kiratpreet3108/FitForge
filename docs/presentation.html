@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitForge — UCS503P Presentation Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Exact 16:9 Widescreen Setup */
+        @page {
+            size: 16in 9in;
+            margin: 0;
+        }
+
+        @media print {
+            html, body {
+                width: 16in !important;
+                height: 9in !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .slide {
+                width: 16in !important;
+                height: 9in !important;
+                margin: 0 !important;
+                padding: 52px 64px !important;
+                border-radius: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                page-break-inside: avoid !important;
+            }
+        }
+
+        :root {
+            --bg-page: #f8fafc;
+            --slide-bg: #ffffff;
+            --text-title: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --text-light: #94a3b8;
+            
+            /* Athletic Pastel Palette — Strictly ZERO Green */
+            --lavender-bg: #faf5ff;
+            --lavender-border: #e9d5ff;
+            --lavender-text: #6b21a8;
+            --lavender-accent: #7c3aed;
+            
+            --sky-bg: #f0f9ff;
+            --sky-border: #bae6fd;
+            --sky-text: #0369a1;
+            --sky-accent: #0284c7;
+            
+            --peach-bg: #fff7ed;
+            --peach-border: #fed7aa;
+            --peach-text: #9a3412;
+            --peach-accent: #ea580c;
+            
+            --rose-bg: #fff1f2;
+            --rose-border: #fecdd3;
+            --rose-text: #9f1239;
+            --rose-accent: #e11d48;
+            
+            --slate-bg: #f8fafc;
+            --slate-border: #e2e8f0;
+            --slate-text: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-body);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 0;
+            gap: 40px;
+        }
+
+        /* 16:9 Horizontal Widescreen Slides */
+        .slide {
+            width: 1536px;
+            height: 864px;
+            background: var(--slide-bg);
+            border-radius: 20px;
+            padding: 52px 64px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.02);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            page-break-after: always;
+            page-break-inside: avoid;
+            overflow: hidden;
+        }
+
+        /* Running Header */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px solid #f1f5f9;
+            padding-bottom: 14px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-badge {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--lavender-text);
+            background: var(--lavender-bg);
+            border: 1px solid var(--lavender-border);
+            padding: 5px 14px;
+            border-radius: 20px;
+        }
+
+        .header-title-text {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .slide-counter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--lavender-accent);
+            background: var(--lavender-bg);
+            padding: 4px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--lavender-border);
+        }
+
+        /* Slide Titles */
+        .slide-title-group {
+            margin-top: 10px;
+            margin-bottom: 18px;
+        }
+
+        .slide-main-title {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--text-title);
+            letter-spacing: -0.8px;
+            line-height: 1.2;
+        }
+
+        .slide-subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1.5px solid #f1f5f9;
+            padding-top: 14px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 600;
+        }
+
+        .footer-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            background: var(--sky-bg);
+            color: var(--sky-text);
+            border: 1px solid var(--sky-border);
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+
+        /* Reusable Pastel Components */
+        .badge-lavender { background: var(--lavender-bg); color: var(--lavender-text); border: 1px solid var(--lavender-border); }
+        .badge-sky { background: var(--sky-bg); color: var(--sky-text); border: 1px solid var(--sky-border); }
+        .badge-peach { background: var(--peach-bg); color: var(--peach-text); border: 1px solid var(--peach-border); }
+        .badge-rose { background: var(--rose-bg); color: var(--rose-text); border: 1px solid var(--rose-border); }
+
+        .card-lavender { background: #ffffff; border: 1.5px solid var(--lavender-border); border-top: 4px solid var(--lavender-accent); }
+        .card-sky { background: #ffffff; border: 1.5px solid var(--sky-border); border-top: 4px solid var(--sky-accent); }
+        .card-peach { background: #ffffff; border: 1.5px solid var(--peach-border); border-top: 4px solid var(--peach-accent); }
+        .card-rose { background: #ffffff; border: 1.5px solid var(--rose-border); border-top: 4px solid var(--rose-accent); }
+        .card-slate { background: #ffffff; border: 1.5px solid var(--slate-border); border-top: 4px solid var(--text-muted); }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 1: HERO / TITLE SLIDE (DIFFERENTIATED ATHLETIC LAYOUT) -->
+    <!-- ========================================== -->
+    <div class="slide" id="slide-1" style="justify-content: space-between; background: linear-gradient(135deg, #ffffff 0%, #faf5ff 50%, #f0f9ff 100%);">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <span class="brand-badge" style="background: #ffffff;">UCS503P PROJECT</span>
+                <span style="font-size: 13px; font-weight: 700; color: var(--text-muted);">SOFTWARE ENGINEERING LAB CAPSTONE</span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <span class="footer-pill" style="background: #ffffff; border-color: var(--lavender-border); color: var(--lavender-accent);">GROUP: 3C31</span>
+                <span class="footer-pill" style="background: #ffffff; border-color: var(--sky-border); color: var(--sky-accent);">B.E. THIRD YEAR, CSE</span>
+            </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 16px; margin: 15px 0;">
+            <div style="display: inline-flex; align-items: center; gap: 10px; background: #ffffff; padding: 6px 16px; border-radius: 30px; width: fit-content; border: 1px solid var(--lavender-border);">
+                <span style="width: 10px; height: 10px; border-radius: 50%; background: var(--lavender-accent);"></span>
+                <span style="font-size: 13px; font-weight: 700; color: var(--lavender-text); letter-spacing: 0.5px;">SPORTS SCIENCE & ATHLETIC TALENT INTELLIGENCE</span>
+            </div>
+            <h1 style="font-size: 64px; font-weight: 800; color: var(--text-title); letter-spacing: -2px; line-height: 1.05;">
+                FitForge
+            </h1>
+            <p style="font-size: 22px; color: var(--text-body); max-width: 1100px; font-weight: 500; line-height: 1.45;">
+                AI-Powered Grassroots Athletic Talent Identification, SAI National Benchmarking & Predictive Training Prescription Platform
+            </p>
+        </div>
+
+        <!-- 3 Highlight Metric Cards (Lavender, Sky, Peach) -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+            <div class="card-lavender" style="padding: 22px 26px; border-radius: 14px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--lavender-text); letter-spacing: 1px;">TEST BATTERY</span>
+                    <span style="font-size: 24px; font-weight: 800; color: var(--lavender-accent);">14 Tests</span>
+                </div>
+                <div style="font-size: 15px; font-weight: 700; color: var(--text-title); margin-top: 6px;">SAI National Standardization</div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Sprint, Beep Test, Agility T-Test, Vertical Jump, Anthropometry.</div>
+            </div>
+
+            <div class="card-sky" style="padding: 22px 26px; border-radius: 14px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--sky-text); letter-spacing: 1px;">DUAL ML ENGINE</span>
+                    <span style="font-size: 24px; font-weight: 800; color: var(--sky-accent);">&gt;90% Acc</span>
+                </div>
+                <div style="font-size: 15px; font-weight: 700; color: var(--text-title); margin-top: 6px;">Random Forest & Regression</div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Predicts multi-sport aptitude and 6-24 month podium trajectory.</div>
+            </div>
+
+            <div class="card-peach" style="padding: 22px 26px; border-radius: 14px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--peach-text); letter-spacing: 1px;">GOVERNANCE & TRUST</span>
+                    <span style="font-size: 24px; font-weight: 800; color: var(--peach-accent);">100% Audit</span>
+                </div>
+                <div style="font-size: 15px; font-weight: 700; color: var(--text-title); margin-top: 6px;">Coach Studio & Override Logs</div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Immutable ledger with reason codes, RBAC & SHAP explainability.</div>
+            </div>
+        </div>
+
+        <!-- Presenter Credits Footer -->
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1.5px solid #e2e8f0; padding-top: 16px;">
+            <div style="display: flex; gap: 32px; font-size: 14px; font-weight: 600;">
+                <div><span style="color: var(--text-muted);">Presenter 1:</span> <b style="color: var(--text-title);">Kiratpreet Kaur</b> (1024030402)</div>
+                <div><span style="color: var(--text-muted);">Presenter 2:</span> <b style="color: var(--text-title);">Prisha Goyal</b> (1024030404)</div>
+                <div><span style="color: var(--text-muted);">Faculty Guide:</span> <b style="color: var(--lavender-text);">Mr. Hardik</b></div>
+            </div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--text-muted);">
+                Thapar Institute of Engineering & Technology, Patiala
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 2: PROBLEM STATEMENT VS OBJECTIVES (SPLIT-SCREEN COMPARISON) -->
+    <!-- ========================================== -->
+    <div class="slide" id="slide-2">
+        <div class="slide-header">
+            <div class="header-brand">
+                <span class="brand-badge">CHALLENGE & VISION</span>
+                <span class="header-title-text">Why Grassroots Athletes Lose Out Today</span>
+            </div>
+            <span class="slide-counter">02 / 12</span>
+        </div>
+
+        <div class="slide-title-group">
+            <h2 class="slide-main-title">Grassroots Talent Bottlenecks vs FitForge Solutions</h2>
+            <p class="slide-subtitle">Transforming fragmented scouting into an empirical, data-driven talent identification ecosystem.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; margin-bottom: 12px;">
+            <!-- Left: Current Bottlenecks (Peach / Rose tones) -->
+            <div style="background: var(--peach-bg); border: 1.5px solid var(--peach-border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
+                        <span style="background: var(--peach-border); color: var(--peach-text); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 6px; letter-spacing: 1px;">CURRENT PITFALLS</span>
+                        <span style="font-size: 15px; font-weight: 700; color: var(--peach-text);">Four Systemic Failures</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="background: #ffffff; padding: 14px 18px; border-radius: 10px; border-left: 4px solid var(--peach-accent);">
+                            <div style="font-weight: 700; font-size: 15px; color: var(--text-title);">1. Subjective & Biased Scouting</div>
+                            <div style="font-size: 13px; color: var(--text-muted); margin-top: 3px;">Talent selection relies heavily on coach intuition, manual pen-and-paper notes, and regional favoritism.</div>
+                        </div>
+                        <div style="background: #ffffff; padding: 14px 18px; border-radius: 10px; border-left: 4px solid var(--rose-accent);">
+                            <div style="font-weight: 700; font-size: 15px; color: var(--text-title);">2. Complete Loss of Longitudinal Data</div>
+                            <div style="font-size: 13px; color: var(--text-muted); margin-top: 3px;">Growth spurts and seasonal fitness milestones are lost across academies without continuous baseline tracking.</div>
+                        </div>
+                        <div style="background: #ffffff; padding: 14px 18px; border-radius: 10px; border-left: 4px solid var(--peach-accent);">
+                            <div style="font-weight: 700; font-size: 15px; color: var(--text-title);">3. Generic, Harmful Training Plans</div>
+                            <div style="font-size: 13px; color: var(--text-muted); margin-top: 3px;">One-size-fits-all training regimens cause severe hamstring strains, stress fractures, and early career burnout.</div>
+                        </div>
+                        <div style="background: #ffffff; padding: 14px 18px; border-radius: 10px; border-left: 4px solid var(--rose-accent);">
+                            <div style="font-weight: 700; font-size: 15px; color: var(--text-title);">4. The Urban-Rural Discovery Chasm</div>
+                            <div style="font-size: 13px; color: var(--text-muted); margin-top: 3px;">Gifted rural athletes lack access to elite sports biomechanics centers, remaining undiscovered nationally.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: FitForge Objectives (Lavender / Sky tones) -->
+            <div style="background: var(--lavender-bg); border: 1.5px solid var(--lavender-border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
+                        <span style="background: var(--lavender-border); color: var(--lavender-text); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 6px; letter-spacing: 1px;">FITFORGE OBJECTIVES</span>
+                        <span style="font-size: 15px; font-weight: 700; color: var(--lavender-text);">Scientific Engineering Answers</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="background: #ffffff; padding: 14px 18px; border-radius: 10px; border-left: 4px solid var(--lavender-accent);">
+                            <div style="font-weight: 700; font-size: 15px; color: var(--text-title);">Standardized 14-Test SAI Protocol</div>
+                            <div style="font-size: 13px; color: var(--text-muted); margin-top: 3px;">Unified sports testing battery covering speed, power, aerobic endurance, agility, and anthropometry.</div>
+                        </div>
+                        <div style="background: #ffffff; padding: 14px 18px; border-radius: 10px; border-left: 4px solid var(--sky-accent);">
+                            <div style="font-weight: 700; font-size: 15px; color: var(--text-title);">Dual Machine Learning Intelligence</div>
+                            <div style="font-size: 13px; color: var(--text-muted); margin-top: 3px;">Instant sport aptitude classification (&gt;90% validation) plus 6 to 24-month trajectory regression.</div>
+                        </div>
+                        <div style="background: #ffffff; padding: 14px 18px; border-radius: 10px; border-left: 4px solid var(--lavender-accent);">
+                            <div style="font-weight: 700; font-size: 15px; color: var(--text-title);">Targeted Prescriptions & 3D Visualizer</div>
+                            <div style="font-size: 13px; color: var(--text-muted); margin-top: 3px;">Automated biomechanical remedial workouts paired with Three.js interactive 3D skeletal drills.</div>
+                        </div>
+                        <div style="background: #ffffff; padding: 14px 18px; border-radius: 10px; border-left: 4px solid var(--sky-accent);">
+                            <div style="font-weight: 700; font-size: 15px; color: var(--text-title);">Clinical Coach Override & Permanent Audit</div>
+                            <div style="font-size: 13px; color: var(--text-muted); margin-top: 3px;">Domain experts retain ultimate authority with mandatory reason code logging and immutable audit logs.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-footer">
+            <div class="footer-left"><span>FitForge Architecture</span> &bull; <span>Grassroots Scouting Transformation</span></div>
+            <div>Problem & Objective Validation</div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 3: ONE PLATFORM, SIX CAPABILITIES (ASYMMETRIC CARD GRID) -->
+    <!-- ========================================== -->
+    <div class="slide" id="slide-3">
+        <div class="slide-header">
+            <div class="header-brand">
+                <span class="brand-badge">CORE CAPABILITIES</span>
+                <span class="header-title-text">Platform Value Architecture</span>
+            </div>
+            <span class="slide-counter">03 / 12</span>
+        </div>
+
+        <div class="slide-title-group">
+            <h2 class="slide-main-title">One Unified Platform, Six Scientific Modules</h2>
+            <p class="slide-subtitle">Bridging grassroots biometric collection, machine learning evaluation, and biomechanical training prescription.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; flex: 1; margin-bottom: 12px;">
+            <!-- Module 1: Ingestion -->
+            <div class="card-sky" style="padding: 22px; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <span class="footer-pill" style="background: var(--sky-bg); border-color: var(--sky-border); color: var(--sky-text);">MOD 01</span>
+                        <span style="font-size: 12px; font-weight: 700; color: var(--sky-accent);">Ingestion Desk</span>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 800; color: var(--text-title);">14-Test Standard Battery</h3>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px; line-height: 1.5;">
+                        Standardized biometric capture covering 30m sprint, beep test, agility T-test, and vertical jump with client-side sanity bounds.
+                    </p>
+                </div>
+                <div style="font-size: 12px; font-weight: 700; color: var(--sky-text); background: var(--sky-bg); padding: 6px 12px; border-radius: 6px; width: fit-content;">
+                    Instant Validation Guard
+                </div>
+            </div>
+
+            <!-- Module 2: SAI Scout -->
+            <div class="card-lavender" style="padding: 22px; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <span class="footer-pill" style="background: var(--lavender-bg); border-color: var(--lavender-border); color: var(--lavender-text);">MOD 02</span>
+                        <span style="font-size: 12px; font-weight: 700; color: var(--lavender-accent);">Benchmarking</span>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 800; color: var(--text-title);">SAI Talent Scout Radar</h3>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px; line-height: 1.5;">
+                        Dynamic 8-axis physiological radar plots mapping individual performance against national Sports Authority of India age percentiles.
+                    </p>
+                </div>
+                <div style="font-size: 12px; font-weight: 700; color: var(--lavender-text); background: var(--lavender-bg); padding: 6px 12px; border-radius: 6px; width: fit-content;">
+                    National Percentile Norms
+                </div>
+            </div>
+
+            <!-- Module 3: Dual ML -->
+            <div class="card-peach" style="padding: 22px; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <span class="footer-pill" style="background: var(--peach-bg); border-color: var(--peach-border); color: var(--peach-text);">MOD 03</span>
+                        <span style="font-size: 12px; font-weight: 700; color: var(--peach-accent);">Predictive AI</span>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 800; color: var(--text-title);">Dual Machine Learning</h3>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px; line-height: 1.5;">
+                        Random Forest predicts primary sport aptitude (Track, Boxing, Football, Wrestling) alongside polynomial trajectory curves over 24 months.
+                    </p>
+                </div>
+                <div style="font-size: 12px; font-weight: 700; color: var(--peach-text); background: var(--peach-bg); padding: 6px 12px; border-radius: 6px; width: fit-content;">
+                    Sub-100ms Inference
+                </div>
+            </div>
+
+            <!-- Module 4: Coach Studio -->
+            <div class="card-rose" style="padding: 22px; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <span class="footer-pill" style="background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text);">MOD 04</span>
+                        <span style="font-size: 12px; font-weight: 700; color: var(--rose-accent);">Domain Oversight</span>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 800; color: var(--text-title);">Coach Studio & Override</h3>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px; line-height: 1.5;">
+                        Specialized studio giving coaches complete authority to override model suggestions with mandatory reason codes and permanent audit trails.
+                    </p>
+                </div>
+                <div style="font-size: 12px; font-weight: 700; color: var(--rose-text); background: var(--rose-bg); padding: 6px 12px; border-radius: 6px; width: fit-content;">
+                    Human-in-the-Loop Governance
+                </div>
+            </div>
+
+            <!-- Module 5: Prescription -->
+            <div class="card-lavender" style="padding: 22px; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <span class="footer-pill" style="background: var(--lavender-bg); border-color: var(--lavender-border); color: var(--lavender-text);">MOD 05</span>
+                        <span style="font-size: 12px; font-weight: 700; color: var(--lavender-accent);">Sports Science</span>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 800; color: var(--text-title);">Targeted Prescriptions</h3>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px; line-height: 1.5;">
+                        Automated generation of specific remedial regimens (Plyometrics, Nordic curls, Interval tempos) balancing acute-to-chronic workload.
+                    </p>
+                </div>
+                <div style="font-size: 12px; font-weight: 700; color: var(--lavender-text); background: var(--lavender-bg); padding: 6px 12px; border-radius: 6px; width: fit-content;">
+                    Injury Prevention Guard
+                </div>
+            </div>
+
+            <!-- Module 6: 3D Visualizer -->
+            <div class="card-sky" style="padding: 22px; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <span class="footer-pill" style="background: var(--sky-bg); border-color: var(--sky-border); color: var(--sky-text);">MOD 06</span>
+                        <span style="font-size: 12px; font-weight: 700; color: var(--sky-accent);">Biomechanical Tech</span>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 800; color: var(--text-title);">3D Drill Motion Arena</h3>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px; line-height: 1.5;">
+                        Interactive Three.js 3D drill visualizer modeling exercise biomechanics, skeletal joint angles, and execution tempos for athletes.
+                    </p>
+                </div>
+                <div style="font-size: 12px; font-weight: 700; color: var(--sky-text); background: var(--sky-bg); padding: 6px 12px; border-radius: 6px; width: fit-content;">
+                    WebGL 60FPS Rendering
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-footer">
+            <div class="footer-left"><span>FitForge Full Suite</span> &bull; <span>6 Integrated Pillars</span></div>
+            <div>Architectural Modularity</div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 4: FEATURE 1: STANDARDIZED ASSESSMENT INGESTION -->
+    <!-- ========================================== -->
+    <div class="slide" id="slide-4">
+        <div class="slide-header">
+            <div class="header-brand">
+                <span class="brand-badge">FEATURE 01</span>
+                <span class="header-title-text">Standardized Assessment Pipeline</span>
+            </div>
+            <span class="slide-counter">04 / 12</span>
+        </div>
+
+        <div class="slide-title-group">
+            <h2 class="slide-main-title">Biometric Ingestion & Validation Lifecycle</h2>
+            <p class="slide-subtitle">How raw grassroots athletic field measurements flow from validation to machine learning scoring.</p>
+        </div>
+
+        <!-- 5-Step Horizontal Pipeline (Pastel Cards) -->
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 22px;">
+            <div class="card-lavender" style="padding: 16px; border-radius: 12px;">
+                <div style="font-size: 11px; font-weight: 800; color: var(--lavender-accent);">STEP 01</div>
+                <div style="font-weight: 700; font-size: 15px; color: var(--text-title); margin-top: 4px;">Metric Entry</div>
+                <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Field coach inputs 14 battery test metrics via responsive mobile UI.</div>
+            </div>
+
+            <div class="card-sky" style="padding: 16px; border-radius: 12px;">
+                <div style="font-size: 11px; font-weight: 800; color: var(--sky-accent);">STEP 02</div>
+                <div style="font-weight: 700; font-size: 15px; color: var(--text-title); margin-top: 4px;">Sanity Guard</div>
+                <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Express validator blocks physiological anomalies (&lt;0s times, impossible heights).</div>
+            </div>
+
+            <div class="card-peach" style="padding: 16px; border-radius: 12px;">
+                <div style="font-size: 11px; font-weight: 800; color: var(--peach-accent);">STEP 03</div>
+                <div style="font-weight: 700; font-size: 15px; color: var(--text-title); margin-top: 4px;">ML Scoring</div>
+                <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Flask engine predicts primary sport aptitude and 6-24 month trajectory.</div>
+            </div>
+
+            <div class="card-lavender" style="padding: 16px; border-radius: 12px;">
+                <div style="font-size: 11px; font-weight: 800; color: var(--lavender-accent);">STEP 04</div>
+                <div style="font-weight: 700; font-size: 15px; color: var(--text-title); margin-top: 4px;">SAI Radar</div>
+                <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Calculates national age-group percentile ranks and draws 8-axis radar.</div>
+            </div>
+
+            <div class="card-rose" style="padding: 16px; border-radius: 12px;">
+                <div style="font-size: 11px; font-weight: 800; color: var(--rose-accent);">STEP 05</div>
+                <div style="font-weight: 700; font-size: 15px; color: var(--text-title); margin-top: 4px;">Prescription</div>
+                <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Generates targeted drill sets and acute-to-chronic training loads.</div>
+            </div>
+        </div>
+
+        <!-- State Machine Lifecycle Container -->
+        <div style="background: #ffffff; border: 1.5px solid var(--slate-border); border-radius: 14px; padding: 20px 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <span style="font-size: 12px; font-weight: 800; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase;">ASSESSMENT STATE TRANSITION ENGINE</span>
+                <span class="footer-pill" style="background: var(--lavender-bg); border-color: var(--lavender-border); color: var(--lavender-text);">ACID COMPLIANT</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <div style="background: var(--slate-bg); border: 1px solid var(--slate-border); padding: 10px 16px; border-radius: 8px; text-align: center; flex: 1;">
+                    <b style="font-size: 13px; color: var(--text-title);">DRAFT</b>
+                    <div style="font-size: 11px; color: var(--text-muted);">Partial Entry</div>
+                </div>
+                <span style="color: var(--text-light); font-weight: 800;">&rarr;</span>
+                <div style="background: var(--sky-bg); border: 1px solid var(--sky-border); padding: 10px 16px; border-radius: 8px; text-align: center; flex: 1;">
+                    <b style="font-size: 13px; color: var(--sky-text);">SUBMITTED</b>
+                    <div style="font-size: 11px; color: var(--sky-text);">Schema Passed</div>
+                </div>
+                <span style="color: var(--text-light); font-weight: 800;">&rarr;</span>
+                <div style="background: var(--lavender-bg); border: 1px solid var(--lavender-border); padding: 10px 16px; border-radius: 8px; text-align: center; flex: 1;">
+                    <b style="font-size: 13px; color: var(--lavender-text);">SCORED</b>
+                    <div style="font-size: 11px; color: var(--lavender-text);">ML Evaluated</div>
+                </div>
+                <span style="color: var(--text-light); font-weight: 800;">&rarr;</span>
+                <div style="background: var(--peach-bg); border: 1px solid var(--peach-border); padding: 10px 16px; border-radius: 8px; text-align: center; flex: 1;">
+                    <b style="font-size: 13px; color: var(--peach-text);">REVIEWED</b>
+                    <div style="font-size: 11px; color: var(--peach-text);">Coach Checked</div>
+                </div>
+                <span style="color: var(--text-light); font-weight: 800;">&rarr;</span>
+                <div style="background: #ecfdf5; border: 1px solid #a7f3d0; padding: 10px 16px; border-radius: 8px; text-align: center; flex: 1;">
+                    <b style="font-size: 13px; color: #065f46;">FINALIZED</b>
+                    <div style="font-size: 11px; color: #065f46;">Vault Locked</div>
+                </div>
+                <div style="background: var(--rose-bg); border: 1px solid var(--rose-border); padding: 10px 16px; border-radius: 8px; text-align: center; flex: 1; margin-left: 10px;">
+                    <b style="font-size: 13px; color: var(--rose-text);">OVERRIDDEN</b>
+                    <div style="font-size: 11px; color: var(--rose-text);">Audit Logged</div>
+                </div>
+            </div>
+            <div style="margin-top: 12px; font-size: 12px; color: var(--text-muted); text-align: center;">
+                Ensures zero corrupted data, atomic state rollbacks, and complete audit trace across all 14 battery metrics.
+            </div>
+        </div>
+
+        <div class="slide-footer">
+            <div class="footer-left"><span>FitForge Ingestion Engine</span> &bull; <span>14 National Test Metrics</span></div>
+            <div>Physiological Sanity Enforcement</div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 5: FEATURES 2 & 3: SAI TALENT SCOUT & COACH STUDIO -->
+    <!-- ========================================== -->
+    <div class="slide" id="slide-5">
+        <div class="slide-header">
+            <div class="header-brand">
+                <span class="brand-badge">FEATURES 02 & 03</span>
+                <span class="header-title-text">SAI Benchmarks & Coach Governance Studio</span>
+            </div>
+            <span class="slide-counter">05 / 12</span>
+        </div>
+
+        <div class="slide-title-group">
+            <h2 class="slide-main-title">SAI National Intelligence & Coach Studio</h2>
+            <p class="slide-subtitle">Dual-pane architecture combining algorithmic benchmarking with human-in-the-loop coaching authority.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; margin-bottom: 12px;">
+            <!-- Left Pane: SAI National Talent Scout -->
+            <div class="card-lavender" style="padding: 24px; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span class="footer-pill" style="background: var(--lavender-bg); border-color: var(--lavender-border); color: var(--lavender-text);">SAI NATIONAL BENCHMARKS</span>
+                        <span style="font-size: 13px; font-weight: 700; color: var(--lavender-accent);">8-Axis Radar Intelligence</span>
+                    </div>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--text-body);">
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--lavender-accent); font-weight: 800;">&bull;</span>
+                            <span><b>Dynamic Cohort Percentile Feed:</b> Benchmarks athletes by exact age-band (12-14, 15-17, 18+) and gender against historical SAI standards.</span>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--lavender-accent); font-weight: 800;">&bull;</span>
+                            <span><b>8-Axis Physiological Radar:</b> Visualizes explosive leg power, aerobic VO2max, sprint velocity, agility, core strength, and mobility.</span>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--lavender-accent); font-weight: 800;">&bull;</span>
+                            <span><b>Sport Affinity Ranking:</b> Calculates relative alignment across Track & Field, Boxing, Football, and Wrestling.</span>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--lavender-accent); font-weight: 800;">&bull;</span>
+                            <span><b>Automated Weak-Link Flags:</b> Highlights critical physiological deficits (e.g., strong anaerobic speed but deficient aerobic endurance).</span>
+                        </li>
+                    </ul>
+                </div>
+                <div style="background: var(--lavender-bg); border: 1px solid var(--lavender-border); padding: 10px 14px; border-radius: 8px; font-size: 12px; color: var(--lavender-text); font-weight: 600;">
+                    Live Radar Chart: Mapped directly from national athletics performance repository.
+                </div>
+            </div>
+
+            <!-- Right Pane: Coach Studio & Override Desk -->
+            <div class="card-rose" style="padding: 24px; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span class="footer-pill" style="background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text);">COACH STUDIO & OVERRIDE</span>
+                        <span style="font-size: 13px; font-weight: 700; color: var(--rose-accent);">Human Authority Over AI</span>
+                    </div>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--text-body);">
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--rose-accent); font-weight: 800;">&bull;</span>
+                            <span><b>Review Model Recommendations:</b> Inspects Random Forest probability distributions and SHAP feature importance weights.</span>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--rose-accent); font-weight: 800;">&bull;</span>
+                            <span><b>Domain Clinical Override:</b> Coach can reject the model's suggested specialization based on tactical vision and mental grit.</span>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--rose-accent); font-weight: 800;">&bull;</span>
+                            <span><b>Mandatory Reason Code Logging:</b> System enforces selection of clinical justification (e.g. Injury History, Tactical Fit, Growth Delay).</span>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--rose-accent); font-weight: 800;">&bull;</span>
+                            <span><b>Immutable Audit Record:</b> Writes Coach ID, timestamp, original model score, and delta to permanent audit trail.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div style="background: var(--rose-bg); border: 1px solid var(--rose-border); padding: 10px 14px; border-radius: 8px; font-size: 12px; color: var(--rose-text); font-weight: 600;">
+                    Governance Guarantee: AI recommends, but domain certified coaches decide.
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-footer">
+            <div class="footer-left"><span>FitForge Benchmarking</span> &bull; <span>Coaching Governance Protocol</span></div>
+            <div>Clinical Decision Framework</div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 6: FEATURE 4: DUAL MACHINE LEARNING ARCHITECTURE -->
+    <!-- ========================================== -->
+    <div class="slide" id="slide-6">
+        <div class="slide-header">
+            <div class="header-brand">
+                <span class="brand-badge">FEATURE 04</span>
+                <span class="header-title-text">Dual Machine Learning Architecture</span>
+            </div>
+            <span class="slide-counter">06 / 12</span>
+        </div>
+
+        <div class="slide-title-group">
+            <h2 class="slide-main-title">Classification & Trajectory Forecasting</h2>
+            <p class="slide-subtitle">Two complementary models: instantaneous specialization matching and multi-year athletic growth projection.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; margin-bottom: 12px;">
+            <!-- Model 1: Classifier -->
+            <div class="card-lavender" style="padding: 24px; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span class="footer-pill" style="background: var(--lavender-bg); border-color: var(--lavender-border); color: var(--lavender-text);">MODEL 1: RANDOM FOREST</span>
+                        <span style="font-size: 13px; font-weight: 700; color: var(--lavender-accent);">&gt;90% Accuracy</span>
+                    </div>
+                    <h3 style="font-size: 19px; font-weight: 800; color: var(--text-title); margin-bottom: 8px;">Multi-Sport Aptitude Classifier</h3>
+                    <p style="font-size: 13px; color: var(--text-body); line-height: 1.5; margin-bottom: 12px;">
+                        Trained on 14 standardized biometric dimensions to classify talent into 4 major athletic disciplines with calibrated probability scores.
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+                        <div style="background: var(--slate-bg); padding: 8px 12px; border-radius: 6px;"><b>Track & Field:</b> Sprint velocity, vertical leap, leg power ratio</div>
+                        <div style="background: var(--slate-bg); padding: 8px 12px; border-radius: 6px;"><b>Boxing:</b> Reaction time, shoulder mobility, anaerobic stamina</div>
+                        <div style="background: var(--slate-bg); padding: 8px 12px; border-radius: 6px;"><b>Football:</b> Agility T-test, aerobic beep endurance, change of pace</div>
+                    </div>
+                </div>
+                <div style="font-size: 12px; color: var(--lavender-text); font-weight: 700; margin-top: 12px;">
+                    Fast Inference: Evaluated in sub-40ms via lightweight Flask microservice.
+                </div>
+            </div>
+
+            <!-- Model 2: Trajectory Regressor -->
+            <div class="card-sky" style="padding: 24px; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span class="footer-pill" style="background: var(--sky-bg); border-color: var(--sky-border); color: var(--sky-text);">MODEL 2: POLYNOMIAL REGRESSION</span>
+                        <span style="font-size: 13px; font-weight: 700; color: var(--sky-accent);">6-24 Mo Trajectory</span>
+                    </div>
+                    <h3 style="font-size: 19px; font-weight: 800; color: var(--text-title); margin-bottom: 8px;">Longitudinal Ceiling Forecaster</h3>
+                    <p style="font-size: 13px; color: var(--text-body); line-height: 1.5; margin-bottom: 12px;">
+                        Models sprint acceleration and VO2max growth curves over a 2-year developmental horizon using historical training logs and biological age curves.
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+                        <div style="background: var(--slate-bg); padding: 8px 12px; border-radius: 6px;"><b>Podium Ceiling Estimation:</b> Projects peak performance window at age 18-22</div>
+                        <div style="background: var(--slate-bg); padding: 8px 12px; border-radius: 6px;"><b>Plateau Detection:</b> Alerts coaches when adaptations stall across training blocks</div>
+                        <div style="background: var(--slate-bg); padding: 8px 12px; border-radius: 6px;"><b>SHAP Attribution:</b> Reveals which tests contribute most to projected gains</div>
+                    </div>
+                </div>
+                <div style="font-size: 12px; color: var(--sky-text); font-weight: 700; margin-top: 12px;">
+                    Predictive Edge: Identifies late-blooming athletes who standard scouts overlook.
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-footer">
+            <div class="footer-left"><span>FitForge Machine Learning</span> &bull; <span>Dual Model Architecture</span></div>
+            <div>Scikit-Learn Microservice</div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 7: FEATURE 5: EXPLAINABLE PRESCRIPTIONS & 3D DRILL ARENA -->
+    <!-- ========================================== -->
+    <div class="slide" id="slide-7">
+        <div class="slide-header">
+            <div class="header-brand">
+                <span class="brand-badge">FEATURE 05</span>
+                <span class="header-title-text">Sports Science Prescription Engine</span>
+            </div>
+            <span class="slide-counter">07 / 12</span>
+        </div>
+
+        <div class="slide-title-group">
+            <h2 class="slide-main-title">Targeted Prescriptions & 3D Drill Arena</h2>
+            <p class="slide-subtitle">Translating biometric deficits into personalized exercise prescriptions and biomechanical 3D drill models.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; margin-bottom: 12px;">
+            <!-- Left: Prescription Generation Engine -->
+            <div class="card-peach" style="padding: 24px; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span class="footer-pill" style="background: var(--peach-bg); border-color: var(--peach-border); color: var(--peach-text);">PRESCRIPTION ENGINE</span>
+                        <span style="font-size: 13px; font-weight: 700; color: var(--peach-accent);">Algorithmic Regimen</span>
+                    </div>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--text-body);">
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--peach-accent); font-weight: 800;">&bull;</span>
+                            <span><b>Biomechanical Deficit Mapping:</b> Algorithm identifies specific weak links (e.g., inadequate reactive strength index on vertical jump).</span>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--peach-accent); font-weight: 800;">&bull;</span>
+                            <span><b>Curated Exercise Matching:</b> Automatically selects evidence-based drills (Depth Jumps, Nordic Hamstring Curls, Flying 30s).</span>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--peach-accent); font-weight: 800;">&bull;</span>
+                            <span><b>Workload Volume & Tempo:</b> Prescribes precise sets, repetitions, recovery rest tempos, and weekly periodization cycles.</span>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--peach-accent); font-weight: 800;">&bull;</span>
+                            <span><b>Acute-to-Chronic Load Ratio (ACWR):</b> Automatically flags excessive spikes in training volume to prevent soft-tissue tears.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div style="background: var(--peach-bg); border: 1px solid var(--peach-border); padding: 10px 14px; border-radius: 8px; font-size: 12px; color: var(--peach-text); font-weight: 600;">
+                    Injury Risk Mitigation: Keeps acute-to-chronic training ratio strictly within the 0.8 - 1.3 safe zone.
+                </div>
+            </div>
+
+            <!-- Right: 3D Drill Motion Arena -->
+            <div class="card-sky" style="padding: 24px; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span class="footer-pill" style="background: var(--sky-bg); border-color: var(--sky-border); color: var(--sky-text);">3D DRILL MOTION ARENA</span>
+                        <span style="font-size: 13px; font-weight: 700; color: var(--sky-accent);">Three.js WebGL Engine</span>
+                    </div>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--text-body);">
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--sky-accent); font-weight: 800;">&bull;</span>
+                            <span><b>Interactive 3D Skeletal Mesh:</b> Renders full anatomical joint kinematic chains in real-time WebGL directly in the browser.</span>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--sky-accent); font-weight: 800;">&bull;</span>
+                            <span><b>Biomechanical Angle Verification:</b> Highlights optimal hip drive, knee extension, and foot strike angles dynamically.</span>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--sky-accent); font-weight: 800;">&bull;</span>
+                            <span><b>Visual Tempo Control:</b> Athletes can scrub through slow-motion playback to internalize movement mechanics before stepping on the field.</span>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="color: var(--sky-accent); font-weight: 800;">&bull;</span>
+                            <span><b>Universal Device Support:</b> Optimized 60 FPS performance on grassroots mobile phones, tablets, and desktop workstations.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div style="background: var(--sky-bg); border: 1px solid var(--sky-border); padding: 10px 14px; border-radius: 8px; font-size: 12px; color: var(--sky-text); font-weight: 600;">
+                    Visual Mastery: Athletes see perfect execution form before attempting high-load drills.
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-footer">
+            <div class="footer-left"><span>FitForge Sports Science</span> &bull; <span>Prescription & 3D Simulation</span></div>
+            <div>Injury Prevention & Execution Mechanics</div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 8: TRUST, SECURITY & GOVERNANCE BY DESIGN -->
+    <!-- ========================================== -->
+    <div class="slide" id="slide-8">
+        <div class="slide-header">
+            <div class="header-brand">
+                <span class="brand-badge">GOVERNANCE & TRUST</span>
+                <span class="header-title-text">Security Architecture</span>
+            </div>
+            <span class="slide-counter">08 / 12</span>
+        </div>
+
+        <div class="slide-title-group">
+            <h2 class="slide-main-title">Trust, Governance & Security by Design</h2>
+            <p class="slide-subtitle">Integrity is an architectural foundation: role-gated access, biometric boundary validation, and immutable auditing.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; flex: 1; margin-bottom: 12px;">
+            <div class="card-lavender" style="padding: 20px; border-radius: 12px;">
+                <span class="footer-pill" style="background: var(--lavender-bg); border-color: var(--lavender-border); color: var(--lavender-text);">RBAC CONTROL</span>
+                <h4 style="font-size: 16px; font-weight: 800; color: var(--text-title); margin: 8px 0 4px 0;">Strict Role Enforcement</h4>
+                <p style="font-size: 13px; color: var(--text-muted); line-height: 1.45;">
+                    Isolated permission boundaries for Athlete, Coach, Scout, Medical Staff, and Academy Admin preventing privilege escalation.
+                </p>
+            </div>
+
+            <div class="card-sky" style="padding: 20px; border-radius: 12px;">
+                <span class="footer-pill" style="background: var(--sky-bg); border-color: var(--sky-border); color: var(--sky-text);">TOKEN ROTATION</span>
+                <h4 style="font-size: 16px; font-weight: 800; color: var(--text-title); margin: 8px 0 4px 0;">15-Minute JWT Lifecycles</h4>
+                <p style="font-size: 13px; color: var(--text-muted); line-height: 1.45;">
+                    Short-lived access tokens backed by HttpOnly, Secure, SameSite refresh cookies shielding athletes against session hijacking.
+                </p>
+            </div>
+
+            <div class="card-peach" style="padding: 20px; border-radius: 12px;">
+                <span class="footer-pill" style="background: var(--peach-bg); border-color: var(--peach-border); color: var(--peach-text);">AUDIT TRAIL</span>
+                <h4 style="font-size: 16px; font-weight: 800; color: var(--text-title); margin: 8px 0 4px 0;">Immutable Ledger Logs</h4>
+                <p style="font-size: 13px; color: var(--text-muted); line-height: 1.45;">
+                    Every coach override, score modification, and assessment revision is timestamped and recorded in an append-only audit vault.
+                </p>
+            </div>
+
+            <div class="card-rose" style="padding: 20px; border-radius: 12px;">
+                <span class="footer-pill" style="background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text);">TENANT ISOLATION</span>
+                <h4 style="font-size: 16px; font-weight: 800; color: var(--text-title); margin: 8px 0 4px 0;">IDOR Prevention</h4>
+                <p style="font-size: 13px; color: var(--text-muted); line-height: 1.45;">
+                    Resource queries enforce athlete ownership checks at the middleware layer; unauthorized cross-athlete requests return 404.
+                </p>
+            </div>
+
+            <div class="card-lavender" style="padding: 20px; border-radius: 12px;">
+                <span class="footer-pill" style="background: var(--lavender-bg); border-color: var(--lavender-border); color: var(--lavender-text);">PHYSIOLOGY GUARDS</span>
+                <h4 style="font-size: 16px; font-weight: 800; color: var(--text-title); margin: 8px 0 4px 0;">Biometric Boundary Checks</h4>
+                <p style="font-size: 13px; color: var(--text-muted); line-height: 1.45;">
+                    Rejects negative values, superhuman sprint splits, or physiologically impossible heart rates prior to any database ingestion.
+                </p>
+            </div>
+
+            <div class="card-sky" style="padding: 20px; border-radius: 12px;">
+                <span class="footer-pill" style="background: var(--sky-bg); border-color: var(--sky-border); color: var(--sky-text);">ML INTEGRITY</span>
+                <h4 style="font-size: 16px; font-weight: 800; color: var(--text-title); margin: 8px 0 4px 0;">Zero Model Poisoning</h4>
+                <p style="font-size: 13px; color: var(--text-muted); line-height: 1.45;">
+                    Operational runtime assessment data is completely isolated from offline model retraining datasets, stopping poisoning attacks.
+                </p>
+            </div>
+        </div>
+
+        <div class="slide-footer">
+            <div class="footer-left"><span>FitForge Security Baseline</span> &bull; <span>Enterprise Data Protection</span></div>
+            <div>Zero Trust Architecture</div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 9: END-TO-END SYSTEM ARCHITECTURE -->
+    <!-- ========================================== -->
+    <div class="slide" id="slide-9">
+        <div class="slide-header">
+            <div class="header-brand">
+                <span class="brand-badge">ARCHITECTURE</span>
+                <span class="header-title-text">Full-Stack Technical Topology</span>
+            </div>
+            <span class="slide-counter">09 / 12</span>
+        </div>
+
+        <div class="slide-title-group">
+            <h2 class="slide-main-title">End-to-End System Architecture</h2>
+            <p class="slide-subtitle">A decoupled 5-tier architecture connecting React frontend, Node.js gateway, and Python ML microservices.</p>
+        </div>
+
+        <!-- 5 Layer Horizontal Architectural Stack -->
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; flex: 1; margin-bottom: 12px;">
+            <!-- Tier 1: Client -->
+            <div class="card-lavender" style="padding: 18px; border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <span class="footer-pill" style="background: var(--lavender-bg); border-color: var(--lavender-border); color: var(--lavender-text);">TIER 01</span>
+                    <h3 style="font-size: 16px; font-weight: 800; color: var(--text-title); margin: 8px 0;">Presentation Layer</h3>
+                    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--text-body);">
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">Vite + React 18 SPA</div>
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">Tailwind CSS Design</div>
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">Three.js 3D Canvas</div>
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">Recharts 8-Axis Radar</div>
+                    </div>
+                </div>
+                <div style="font-size: 11px; color: var(--lavender-text); font-weight: 700;">Sub-200ms Render Time</div>
+            </div>
+
+            <!-- Tier 2: Gateway -->
+            <div class="card-sky" style="padding: 18px; border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <span class="footer-pill" style="background: var(--sky-bg); border-color: var(--sky-border); color: var(--sky-text);">TIER 02</span>
+                    <h3 style="font-size: 16px; font-weight: 800; color: var(--text-title); margin: 8px 0;">API Gateway</h3>
+                    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--text-body);">
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">Node.js 20 + Express</div>
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">JWT Auth & RBAC</div>
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">Rate Limiter & CORS</div>
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">Joi Schema Validator</div>
+                    </div>
+                </div>
+                <div style="font-size: 11px; color: var(--sky-text); font-weight: 700;">REST API & Event Bus</div>
+            </div>
+
+            <!-- Tier 3: ML Services -->
+            <div class="card-peach" style="padding: 18px; border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <span class="footer-pill" style="background: var(--peach-bg); border-color: var(--peach-border); color: var(--peach-text);">TIER 03</span>
+                    <h3 style="font-size: 16px; font-weight: 800; color: var(--text-title); margin: 8px 0;">ML Engine</h3>
+                    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--text-body);">
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">Python 3.12 Flask</div>
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">Random Forest Model</div>
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">Polynomial Regressor</div>
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">SHAP Feature Weights</div>
+                    </div>
+                </div>
+                <div style="font-size: 11px; color: var(--peach-text); font-weight: 700;">Sub-40ms Inference</div>
+            </div>
+
+            <!-- Tier 4: Persistence -->
+            <div class="card-rose" style="padding: 18px; border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <span class="footer-pill" style="background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text);">TIER 04</span>
+                    <h3 style="font-size: 16px; font-weight: 800; color: var(--text-title); margin: 8px 0;">Persistence</h3>
+                    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--text-body);">
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">SQLite Embedded DB</div>
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">Athlete Records Vault</div>
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">SAI Benchmark Store</div>
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">Immutable Audit Ledger</div>
+                    </div>
+                </div>
+                <div style="font-size: 11px; color: var(--rose-text); font-weight: 700;">ACID Transaction Safety</div>
+            </div>
+
+            <!-- Tier 5: DevOps -->
+            <div class="card-slate" style="padding: 18px; border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <span class="footer-pill" style="background: var(--slate-bg); border-color: var(--slate-border); color: var(--text-muted);">TIER 05</span>
+                    <h3 style="font-size: 16px; font-weight: 800; color: var(--text-title); margin: 8px 0;">Deployment</h3>
+                    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--text-body);">
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">Docker Compose</div>
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">Multi-Stage Builds</div>
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">GitHub Actions CI/CD</div>
+                        <div style="background: var(--slate-bg); padding: 6px 10px; border-radius: 6px;">Persistent Volume Maps</div>
+                    </div>
+                </div>
+                <div style="font-size: 11px; color: var(--text-muted); font-weight: 700;">Monorepo Orchestration</div>
+            </div>
+        </div>
+
+        <div class="slide-footer">
+            <div class="footer-left"><span>FitForge Infrastructure</span> &bull; <span>5-Tier Full-Stack Architecture</span></div>
+            <div>Decoupled Microservice Topology</div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 10: FIVE ROLES, ONE TALENT PIPELINE -->
+    <!-- ========================================== -->
+    <div class="slide" id="slide-10">
+        <div class="slide-header">
+            <div class="header-brand">
+                <span class="brand-badge">COLLABORATION</span>
+                <span class="header-title-text">Role-Based Stakeholder Ecosystem</span>
+            </div>
+            <span class="slide-counter">10 / 12</span>
+        </div>
+
+        <div class="slide-title-group">
+            <h2 class="slide-main-title">Five Key Personas, One Unified Pipeline</h2>
+            <p class="slide-subtitle">Connecting all athletic stakeholders into a synchronized talent identification and development workflow.</p>
+        </div>
+
+        <!-- 5 Persona Cards -->
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 20px;">
+            <div class="card-lavender" style="padding: 16px; border-radius: 12px;">
+                <span class="brand-badge" style="padding: 3px 8px; font-size: 10px;">ROLE 01</span>
+                <h4 style="font-size: 15px; font-weight: 800; color: var(--text-title); margin: 6px 0 4px 0;">Athlete</h4>
+                <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4;">
+                    Tracks physical progress, views SAI percentiles, and follows interactive 3D drill regimens.
+                </p>
+            </div>
+
+            <div class="card-sky" style="padding: 16px; border-radius: 12px;">
+                <span class="brand-badge" style="padding: 3px 8px; font-size: 10px; background: var(--sky-bg); border-color: var(--sky-border); color: var(--sky-text);">ROLE 02</span>
+                <h4 style="font-size: 15px; font-weight: 800; color: var(--text-title); margin: 6px 0 4px 0;">Coach</h4>
+                <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4;">
+                    Conducts assessments, reviews AI scores, applies clinical overrides, and tailors training volume.
+                </p>
+            </div>
+
+            <div class="card-peach" style="padding: 16px; border-radius: 12px;">
+                <span class="brand-badge" style="padding: 3px 8px; font-size: 10px; background: var(--peach-bg); border-color: var(--peach-border); color: var(--peach-text);">ROLE 03</span>
+                <h4 style="font-size: 15px; font-weight: 800; color: var(--text-title); margin: 6px 0 4px 0;">Scout / Analyst</h4>
+                <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4;">
+                    Filters talent cohorts nationwide across sports, age brackets, and explosive power percentiles.
+                </p>
+            </div>
+
+            <div class="card-rose" style="padding: 16px; border-radius: 12px;">
+                <span class="brand-badge" style="padding: 3px 8px; font-size: 10px; background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text);">ROLE 04</span>
+                <h4 style="font-size: 15px; font-weight: 800; color: var(--text-title); margin: 6px 0 4px 0;">Medical Staff</h4>
+                <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4;">
+                    Monitors fatigue indices, reviews injury risk flags, and clears athletes for full-intensity workouts.
+                </p>
+            </div>
+
+            <div class="card-slate" style="padding: 16px; border-radius: 12px;">
+                <span class="brand-badge" style="padding: 3px 8px; font-size: 10px; background: var(--slate-bg); border-color: var(--slate-border); color: var(--text-muted);">ROLE 05</span>
+                <h4 style="font-size: 15px; font-weight: 800; color: var(--text-title); margin: 6px 0 4px 0;">Academy Admin</h4>
+                <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4;">
+                    Manages academy rosters, governs staff permissions, and inspects tamper-proof audit trails.
+                </p>
+            </div>
+        </div>
+
+        <!-- End-to-End Pipeline Banner -->
+        <div style="background: #ffffff; border: 1.5px solid var(--lavender-border); border-radius: 14px; padding: 20px 24px;">
+            <div style="font-size: 12px; font-weight: 800; color: var(--lavender-text); letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase;">
+                UNIFIED TALENT IDENTIFICATION & DEVELOPMENT LIFECYCLE
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--text-title);">
+                <div style="background: var(--lavender-bg); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--lavender-border);">1. Ingest 14 Tests</div>
+                <span>&rarr;</span>
+                <div style="background: var(--sky-bg); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--sky-border);">2. SAI Benchmarking</div>
+                <span>&rarr;</span>
+                <div style="background: var(--peach-bg); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--peach-border);">3. Dual ML Scoring</div>
+                <span>&rarr;</span>
+                <div style="background: var(--rose-bg); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--rose-border);">4. Coach Review</div>
+                <span>&rarr;</span>
+                <div style="background: var(--lavender-bg); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--lavender-border);">5. 3D Drill Arena</div>
+                <span>&rarr;</span>
+                <div style="background: var(--sky-bg); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--sky-border);">6. Track Trajectory</div>
+            </div>
+        </div>
+
+        <div class="slide-footer">
+            <div class="footer-left"><span>FitForge Ecosystem</span> &bull; <span>5 Key Roles</span></div>
+            <div>End-to-End Governance</div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 11: QUALITY ASSURANCE & VERIFICATION -->
+    <!-- ========================================== -->
+    <div class="slide" id="slide-11">
+        <div class="slide-header">
+            <div class="header-brand">
+                <span class="brand-badge">VERIFICATION & QA</span>
+                <span class="header-title-text">Testing Metrics & Standards</span>
+            </div>
+            <span class="slide-counter">11 / 12</span>
+        </div>
+
+        <div class="slide-title-group">
+            <h2 class="slide-main-title">Quality Assurance & 100% Verification</h2>
+            <p class="slide-subtitle">Rigorous software engineering verification: unit tests, API contracts, schema checks, and diagram compliance.</p>
+        </div>
+
+        <!-- 3 Big Metric Stat Cards -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 22px;">
+            <div class="card-lavender" style="padding: 26px; border-radius: 14px; text-align: center;">
+                <div style="font-size: 52px; font-weight: 800; color: var(--lavender-accent); font-family: 'JetBrains Mono', monospace;">100%</div>
+                <div style="font-size: 16px; font-weight: 700; color: var(--text-title); margin-top: 6px;">Automated Test Pass Rate</div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">421 of 421 unit & integration test suites passed with 0 failures.</div>
+            </div>
+
+            <div class="card-sky" style="padding: 26px; border-radius: 14px; text-align: center;">
+                <div style="font-size: 52px; font-weight: 800; color: var(--sky-accent); font-family: 'JetBrains Mono', monospace;">24 / 24</div>
+                <div style="font-size: 16px; font-weight: 700; color: var(--text-title); margin-top: 6px;">REST Endpoints Verified</div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">100% route contract verification with zero unhandled exceptions.</div>
+            </div>
+
+            <div class="card-peach" style="padding: 26px; border-radius: 14px; text-align: center;">
+                <div style="font-size: 52px; font-weight: 800; color: var(--peach-accent); font-family: 'JetBrains Mono', monospace;">14 / 14</div>
+                <div style="font-size: 16px; font-weight: 700; color: var(--text-title); margin-top: 6px;">Formal UML Diagrams</div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Full compliance with syllabus UML & architectural models.</div>
+            </div>
+        </div>
+
+        <!-- Detailed Verification Table Box -->
+        <div style="background: #ffffff; border: 1.5px solid var(--slate-border); border-radius: 14px; padding: 20px 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center;">
+            <div style="background: var(--slate-bg); padding: 12px; border-radius: 8px;">
+                <div style="font-size: 12px; font-weight: 700; color: var(--text-muted);">LINT & CODE QUALITY</div>
+                <div style="font-size: 18px; font-weight: 800; color: var(--text-title); margin-top: 4px;">0 Diagnostics</div>
+            </div>
+            <div style="background: var(--slate-bg); padding: 12px; border-radius: 8px;">
+                <div style="font-size: 12px; font-weight: 700; color: var(--text-muted);">API LATENCY (P95)</div>
+                <div style="font-size: 18px; font-weight: 800; color: var(--sky-accent); margin-top: 4px;">&lt;45 ms</div>
+            </div>
+            <div style="background: var(--slate-bg); padding: 12px; border-radius: 8px;">
+                <div style="font-size: 12px; font-weight: 700; color: var(--text-muted);">ML INFERENCE SPEED</div>
+                <div style="font-size: 18px; font-weight: 800; color: var(--lavender-accent); margin-top: 4px;">&lt;38 ms</div>
+            </div>
+            <div style="background: var(--slate-bg); padding: 12px; border-radius: 8px;">
+                <div style="font-size: 12px; font-weight: 700; color: var(--text-muted);">DATA INTEGRITY</div>
+                <div style="font-size: 18px; font-weight: 800; color: var(--peach-accent); margin-top: 4px;">100% ACID</div>
+            </div>
+        </div>
+
+        <div class="slide-footer">
+            <div class="footer-left"><span>FitForge Quality Gates</span> &bull; <span>Comprehensive Test Suite</span></div>
+            <div>Production Grade Reliability</div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 12: CONCLUSION, ACCESS & DEMO LINKS -->
+    <!-- ========================================== -->
+    <div class="slide" id="slide-12" style="background: linear-gradient(135deg, #ffffff 0%, #faf5ff 50%, #f0f9ff 100%);">
+        <div class="slide-header">
+            <div class="header-brand">
+                <span class="brand-badge" style="background: #ffffff;">CONCLUSION & DEMONSTRATION</span>
+                <span class="header-title-text">FitForge Platform Summary</span>
+            </div>
+            <span class="slide-counter">12 / 12</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; flex: 1; margin: 15px 0;">
+            <!-- Left: Impact & Credits -->
+            <div>
+                <span class="brand-badge" style="background: #ffffff; margin-bottom: 14px; display: inline-block;">DEMOCRATIZING SPORTS SCIENCE</span>
+                <h2 style="font-size: 46px; font-weight: 800; color: var(--text-title); letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 14px;">
+                    Thank You
+                </h2>
+                <p style="font-size: 17px; color: var(--text-body); line-height: 1.5; font-weight: 500; margin-bottom: 24px;">
+                    Empowering grassroots Indian athletics with standardized testing, machine learning talent identification, and injury-preventing scientific prescriptions.
+                </p>
+
+                <div style="background: #ffffff; border: 1.5px solid var(--lavender-border); border-radius: 14px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="display: flex; gap: 24px; font-size: 14px;">
+                        <div><span style="color: var(--text-muted);">Presenter 1:</span> <b style="color: var(--text-title);">Kiratpreet Kaur</b> (1024030402)</div>
+                        <div><span style="color: var(--text-muted);">Presenter 2:</span> <b style="color: var(--text-title);">Prisha Goyal</b> (1024030404)</div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--lavender-text); border-top: 1px solid #f1f5f9; padding-top: 8px;">
+                        <span>Faculty Guide: Mr. Hardik</span>
+                        <span>Group: 3C31 &bull; B.E. Third Year, CSE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Access & Links Chips -->
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div style="background: #ffffff; border: 1.5px solid var(--sky-border); border-radius: 12px; padding: 16px 20px;">
+                    <div style="font-size: 11px; font-weight: 800; color: var(--sky-accent); letter-spacing: 1px; text-transform: uppercase;">LOCAL WEB PORTAL</div>
+                    <div style="font-size: 16px; font-weight: 700; color: var(--text-title); font-family: 'JetBrains Mono', monospace; margin-top: 4px;">http://localhost:5173</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Vite + React 18 SPA with live interactive 3D drill arena</div>
+                </div>
+
+                <div style="background: #ffffff; border: 1.5px solid var(--lavender-border); border-radius: 12px; padding: 16px 20px;">
+                    <div style="font-size: 11px; font-weight: 800; color: var(--lavender-accent); letter-spacing: 1px; text-transform: uppercase;">BACKEND REST API</div>
+                    <div style="font-size: 16px; font-weight: 700; color: var(--text-title); font-family: 'JetBrains Mono', monospace; margin-top: 4px;">http://localhost:5000</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Node.js / Express API Gateway with JWT & SQLite persistence</div>
+                </div>
+
+                <div style="background: #ffffff; border: 1.5px solid var(--peach-border); border-radius: 12px; padding: 16px 20px;">
+                    <div style="font-size: 11px; font-weight: 800; color: var(--peach-accent); letter-spacing: 1px; text-transform: uppercase;">GITHUB REPOSITORY</div>
+                    <div style="font-size: 16px; font-weight: 700; color: var(--text-title); font-family: 'JetBrains Mono', monospace; margin-top: 4px;">github.com/kiratpreet3108/FitForge</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Complete codebase, automated test suites & documentation</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-footer">
+            <div class="footer-left"><span>FitForge Capstone Project</span> &bull; <span>Thapar Institute of Engineering & Technology</span></div>
+            <div style="display: flex; gap: 8px;">
+                <span class="footer-pill" style="background: #ffffff;">React 18</span>
+                <span class="footer-pill" style="background: #ffffff;">Node.js</span>
+                <span class="footer-pill" style="background: #ffffff;">Python Flask</span>
+                <span class="footer-pill" style="background: #ffffff;">Three.js</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -43,4 +43,10 @@ jobs:
           mkdocs-git-committers-plugin-2                \
           mkdocs-git-authors-plugin                     \
           pymdown-extensions
-      - run: PYTHONPATH=src:$PYTHONPATH mkdocs gh-deploy --force
+      - name: Deploy documentation to GitHub Pages
+        run: |
+          if [ -d "docs" ] && [ -d "docs/assets/theme-overrides" ]; then
+            PYTHONPATH=src:$PYTHONPATH mkdocs gh-deploy --force
+          else
+            echo "Docs directory or theme-overrides not found; skipping deployment."
+          fi
