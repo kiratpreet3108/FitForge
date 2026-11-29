@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitForge — UCS503P Project Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #090d16;
+            --surface: #111827;
+            --surface-card: #162032;
+            --border: #1f2d42;
+            --primary: #0284c7;
+            --primary-glow: rgba(2, 132, 199, 0.2);
+            --accent: #10b981;
+            --accent-glow: rgba(16, 185, 129, 0.2);
+            --warning: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            background: #030712;
+            color: var(--text-main);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            gap: 40px;
+        }
+
+        .slide-container {
+            width: 1200px;
+            height: 675px; /* 16:9 widescreen ratio */
+            background: radial-gradient(120% 120% at 50% 0%, #111a2e 0%, var(--bg) 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 48px 56px;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            page-break-after: always;
+        }
+
+        /* Top header line */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--primary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 14px;
+        }
+
+        .slide-num {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-dim);
+            font-size: 13px;
+        }
+
+        .slide-title-area {
+            margin-top: 18px;
+        }
+
+        .slide-title {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Cover Slide Specifics */
+        .cover-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            margin-top: -10px;
+        }
+
+        .badge-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .chip {
+            background: rgba(2, 132, 199, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #38bdf8;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chip.emerald {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: rgba(52, 211, 153, 0.3);
+            color: #34d399;
+        }
+
+        .cover-heading {
+            font-size: 54px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.05;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cover-tagline {
+            font-size: 18px;
+            color: #94a3b8;
+            margin-top: 12px;
+            max-width: 850px;
+            line-height: 1.5;
+        }
+
+        .cover-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 20px;
+        }
+
+        .presenter-box {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .label-sm {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .presenter-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .presenter-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* 4 Cards Grid (Problems / Objectives / Pillars) */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin: auto 0;
+        }
+
+        .card-box {
+            background: rgba(22, 32, 50, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+
+        .icon-circle {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .icon-circle.blue {
+            background: rgba(2, 132, 199, 0.15);
+            border-color: rgba(56, 189, 248, 0.3);
+            color: #38bdf8;
+        }
+
+        .icon-circle.emerald {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: rgba(52, 211, 153, 0.3);
+            color: #34d399;
+        }
+
+        .icon-circle.amber {
+            background: rgba(245, 158, 11, 0.15);
+            border-color: rgba(251, 191, 36, 0.3);
+            color: #fbbf24;
+        }
+
+        .icon-circle.red {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(248, 113, 113, 0.3);
+            color: #f87171;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* 6 Capabilities Grid */
+        .grid-6 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: auto 0;
+        }
+
+        .capability-card {
+            background: rgba(22, 32, 50, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .cap-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        /* Process Steps (Slide 5) */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 14px;
+            margin: 20px 0;
+        }
+
+        .step-col {
+            flex: 1;
+            background: rgba(22, 32, 50, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .step-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            color: #38bdf8;
+            background: rgba(2, 132, 199, 0.15);
+            padding: 2px 8px;
+            border-radius: 6px;
+            width: fit-content;
+        }
+
+        .step-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .step-desc {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .banner-strip {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.25);
+            border-radius: 10px;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #e2e8f0;
+        }
+
+        /* Split Columns (Slides 6 & 8) */
+        .split-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: auto 0;
+        }
+
+        .split-box {
+            background: rgba(22, 32, 50, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .split-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        .split-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .bullet-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .bullet-list li {
+            font-size: 13.5px;
+            color: #cbd5e1;
+            line-height: 1.5;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .bullet-list li span.dot {
+            color: #38bdf8;
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        /* Architecture Stack */
+        .arch-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+            margin: auto 0;
+        }
+
+        .arch-col {
+            background: rgba(22, 32, 50, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .arch-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #38bdf8;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+        }
+
+        .arch-item {
+            font-size: 12.5px;
+            color: #cbd5e1;
+            line-height: 1.4;
+        }
+
+        /* Navigation controls */
+        .nav-controls {
+            position: fixed;
+            bottom: 20px;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 8px 18px;
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: #0284c7;
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        @media print {
+            body {
+                background: #000;
+                padding: 0;
+            }
+            .nav-controls {
+                display: none !important;
+            }
+            .slide-container {
+                box-shadow: none;
+                border-radius: 0;
+                width: 100vw;
+                height: 100vh;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-controls">
+        <span style="font-size: 13px; font-weight: 700; color: #38bdf8;">FitForge Presentation</span>
+        <button class="nav-btn" onclick="window.print()">🖨️ Export PDF / Print</button>
+    </div>
+
+    <!-- SLIDE 1: COVER -->
+    <div class="slide-container" id="slide1">
+        <div class="slide-header">
+            <span>SOFTWARE ENGINEERING PROJECT &nbsp;|&nbsp; UCS503P</span>
+            <span class="slide-num">01 / 13</span>
+        </div>
+        <div class="cover-content">
+            <div class="badge-bar">
+                <div class="chip emerald">✓ 28/28 Automated Tests Passed</div>
+                <div class="chip">7 Khelo India Tests · 10 Sports</div>
+                <div class="chip">Dockerized + Express API + SQLite</div>
+            </div>
+            <div class="cover-heading">FitForge</div>
+            <div class="cover-tagline">
+                Intelligent Athletic Talent Identification & Prescription Platform — standardizing Khelo India biometric batteries, explainable zero-deficit ML attribution, and coach-adjudicated 180–200 min/wk conditioning.
+            </div>
+        </div>
+        <div class="cover-footer">
+            <div class="presenter-box">
+                <span class="label-sm">PRESENTED BY</span>
+                <span class="presenter-name">Kiratpreet Kaur &nbsp;|&nbsp; 1024030402</span>
+                <span class="presenter-name">Prisha Goyal &nbsp;|&nbsp; 1024030404</span>
+                <span class="presenter-meta">Faculty Guide: Mr. Hardik</span>
+            </div>
+            <div class="presenter-box" style="text-align: right;">
+                <span class="label-sm">INSTITUTION</span>
+                <span class="presenter-name">Thapar Institute of Engineering & Technology</span>
+                <span class="presenter-meta">B.E. Second Year, CSE &nbsp;|&nbsp; Group No: 3C31 &nbsp;|&nbsp; 2026-27</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: THE PROBLEM -->
+    <div class="slide-container" id="slide2">
+        <div class="slide-header">
+            <span>THE CHALLENGE &nbsp;|&nbsp; UCS503P</span>
+            <span class="slide-num">02 / 13</span>
+        </div>
+        <div class="slide-title-area">
+            <div class="slide-title">Why athletes and coaches lose out today</div>
+            <div class="slide-subtitle">Four systematic bottlenecks plague school and grassroots athletic development programs</div>
+        </div>
+        <div class="grid-4">
+            <div class="card-box">
+                <div class="icon-circle red">👁️</div>
+                <div class="card-title">Subjective Visual Bias</div>
+                <div class="card-desc">Coaches scout students based on casual observation rather than standardized physiological percentiles.</div>
+            </div>
+            <div class="card-box">
+                <div class="icon-circle amber">🔮</div>
+                <div class="card-title">Black-Box AI Distrust</div>
+                <div class="card-desc">Commercial algorithms output opaque match scores without explaining why or what physical deficit exists.</div>
+            </div>
+            <div class="card-box">
+                <div class="icon-circle blue">📉</div>
+                <div class="card-title">Zero Actionable Training</div>
+                <div class="card-desc">Testing stops at diagnosis. Athletes receive no structured training plan (e.g. 180–200 min/wk) to fix deficits.</div>
+            </div>
+            <div class="card-box">
+                <div class="icon-circle emerald">📁</div>
+                <div class="card-title">Data Fragmentation</div>
+                <div class="card-desc">Assessment sheets sit in paper registries, lost across semesters with zero longitudinal delta tracking.</div>
+            </div>
+        </div>
+        <div class="slide-header" style="border: none; padding: 0;">
+            <span style="color: var(--text-dim); font-size: 12px;">FitForge replaces intuition with objective Khelo India benchmarks and explainable ML guidance.</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: PROJECT OBJECTIVES -->
+    <div class="slide-container" id="slide3">
+        <div class="slide-header">
+            <span>GOALS & OUTCOMES &nbsp;|&nbsp; UCS503P</span>
+            <span class="slide-num">03 / 13</span>
+        </div>
+        <div class="slide-title-area">
+            <div class="slide-title">Project objectives</div>
+            <div class="slide-subtitle">Engineered to bring transparency, accountability, and clinical remediation to athletic talent identification</div>
+        </div>
+        <div class="grid-4">
+            <div class="card-box">
+                <div class="icon-circle emerald">✓</div>
+                <div class="card-title">Standardized Battery Ingestion</div>
+                <div class="card-desc">Capture all 7 Khelo India physical fitness tests with real-time biological range validation.</div>
+            </div>
+            <div class="card-box">
+                <div class="icon-circle emerald">✓</div>
+                <div class="card-title">Zero-Deficit Explainability</div>
+                <div class="card-desc">Multi-sport classification tagging 0% Deficit (Qualified) or the exact percentage gap vs benchmark.</div>
+            </div>
+            <div class="card-box">
+                <div class="icon-circle emerald">✓</div>
+                <div class="card-title">Human-in-the-Loop Override</div>
+                <div class="card-desc">Guaranteed coach autonomy to modify recommendations with mandatory justifications and audit logs.</div>
+            </div>
+            <div class="card-box">
+                <div class="icon-circle emerald">✓</div>
+                <div class="card-title">Targeted 180–200 min/wk Regimen</div>
+                <div class="card-desc">Automated prescription of 3 weekly sessions directly eliminating the athlete's primary bottleneck.</div>
+            </div>
+        </div>
+        <div class="slide-header" style="border: none; padding: 0;">
+            <span style="color: var(--text-dim); font-size: 12px;">Delivers a clinically actionable talent pipeline from test collection to corrective athletic training.</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: SIX CAPABILITIES -->
+    <div class="slide-container" id="slide4">
+        <div class="slide-header">
+            <span>PLATFORM SCOPE &nbsp;|&nbsp; UCS503P</span>
+            <span class="slide-num">04 / 13</span>
+        </div>
+        <div class="slide-title-area">
+            <div class="slide-title">One platform, six capabilities</div>
+            <div class="slide-subtitle">A cohesive decision-support ecosystem connecting athletes, coaches, and school administrators</div>
+        </div>
+        <div class="grid-6">
+            <div class="capability-card">
+                <div class="icon-circle blue">📊</div>
+                <div class="cap-content">
+                    <span class="card-title">Khelo India Battery</span>
+                    <span class="card-desc">Captures 7 standardized tests with real-time biological range checks.</span>
+                </div>
+            </div>
+            <div class="capability-card">
+                <div class="icon-circle emerald">🎯</div>
+                <div class="cap-content">
+                    <span class="card-title">Zero-Deficit ML Gating</span>
+                    <span class="card-desc">Ranks 10 sports; flags 0% deficit or exact % deficit shortfall.</span>
+                </div>
+            </div>
+            <div class="capability-card">
+                <div class="icon-circle amber">🛡️</div>
+                <div class="cap-content">
+                    <span class="card-title">Coach Override Desk</span>
+                    <span class="card-desc">Review, adjust or override AI advice with mandatory audit logging.</span>
+                </div>
+            </div>
+            <div class="capability-card">
+                <div class="icon-circle blue">🎛️</div>
+                <div class="cap-content">
+                    <span class="card-title">What-If Simulator</span>
+                    <span class="card-desc">Interactive sliders showing how small gains unlock qualification in real time.</span>
+                </div>
+            </div>
+            <div class="capability-card">
+                <div class="icon-circle emerald">🏃</div>
+                <div class="cap-content">
+                    <span class="card-title">180–200 min/wk Plan</span>
+                    <span class="card-desc">Synthesizes 3 weekly sessions tailored to target the primary deficit.</span>
+                </div>
+            </div>
+            <div class="capability-card">
+                <div class="icon-circle amber">📈</div>
+                <div class="cap-content">
+                    <span class="card-title">Roll-No Student Dossier</span>
+                    <span class="card-desc">Passwordless login (STU-XXXX) with semester delta comparisons.</span>
+                </div>
+            </div>
+        </div>
+        <div class="slide-header" style="border: none; padding: 0;">
+            <span style="color: var(--text-dim); font-size: 12px;">All capabilities built on a single unified React frontend and Node.js REST API.</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: FEATURE 1 - FITNESS BATTERY -->
+    <div class="slide-container" id="slide5">
+        <div class="slide-header">
+            <span>FEATURE 1 &nbsp;|&nbsp; UCS503P</span>
+            <span class="slide-num">05 / 13</span>
+        </div>
+        <div class="slide-title-area">
+            <div class="slide-title">Feature 1: Standardized battery ingestion</div>
+            <div class="slide-subtitle">High-throughput data ingestion conforming strictly to national Khelo India protocols</div>
+        </div>
+        <div class="process-steps">
+            <div class="step-col">
+                <span class="step-num">01</span>
+                <span class="step-name">Select Athlete</span>
+                <span class="step-desc">Pick student from roster; auto-loads age, gender & historical scores.</span>
+            </div>
+            <div class="step-col">
+                <span class="step-num">02</span>
+                <span class="step-name">Input 7 Tests</span>
+                <span class="step-desc">Sprint 50m, 600m Run, Push-ups, Shuttle 4x10m, Sit & Reach, Height, Weight.</span>
+            </div>
+            <div class="step-col">
+                <span class="step-num">03</span>
+                <span class="step-name">Range Guard</span>
+                <span class="step-desc">Client & server reject biological impossibilities (e.g. sprint &lt;4.0s).</span>
+            </div>
+            <div class="step-col">
+                <span class="step-num">04</span>
+                <span class="step-name">Norm Stratification</span>
+                <span class="step-desc">Maps raw metrics to national age/gender percentile curves.</span>
+            </div>
+            <div class="step-col">
+                <span class="step-num">05</span>
+                <span class="step-name">ACID Commit</span>
+                <span class="step-desc">Saves assessment in Pending Review state inside a single transaction.</span>
+            </div>
+        </div>
+        <div class="banner-strip">
+            <span><b>Assessment Lifecycle:</b> Draft → Range Validated → Standardized Feature Vector → ML Classification → Pending Review</span>
+            <span class="chip emerald">7 Tests Normalized</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: FEATURES 2 & 3 - ML & OVERRIDE -->
+    <div class="slide-container" id="slide6">
+        <div class="slide-header">
+            <span>FEATURES 2 & 3 &nbsp;|&nbsp; UCS503P</span>
+            <span class="slide-num">06 / 13</span>
+        </div>
+        <div class="slide-title-area">
+            <div class="slide-title">Features 2 & 3: Zero-deficit ML & coach override</div>
+            <div class="slide-subtitle">Explainable algorithmic diagnostics paired with uncompromised human coaching authority</div>
+        </div>
+        <div class="split-2">
+            <div class="split-box">
+                <div class="split-header">
+                    <div class="icon-circle blue">🤖</div>
+                    <h3>Zero-Deficit ML Diagnostic</h3>
+                </div>
+                <ul class="bullet-list">
+                    <li><span class="dot">▹</span> <b>10-Sport Classification:</b> Pre-trained Random Forest and CART decision trees compute unconstrained suitability.</li>
+                    <li><span class="dot">▹</span> <b>Transparent Mathematics:</b> Flags <span style="color:#34d399; font-weight:700;">0% Deficit (Qualified)</span> or exact gap: <i>((Benchmark - Actual) / Benchmark) × 100</i>.</li>
+                    <li><span class="dot">▹</span> <b>Primary Deficit Flag:</b> Explicitly highlights the single physical bottleneck (e.g. <i>Push-ups: 14.3% deficit</i>).</li>
+                    <li><span class="dot">▹</span> <b>No "Magic" Numbers:</b> Eliminates confusing AI jargon for students and parents.</li>
+                </ul>
+            </div>
+            <div class="split-box">
+                <div class="split-header">
+                    <div class="icon-circle emerald">✍️</div>
+                    <h3>Coach Adjudication & Override Desk</h3>
+                </div>
+                <ul class="bullet-list">
+                    <li><span class="dot">▹</span> <b>Human-in-the-Loop Authority:</b> Coaches can endorse AI guidance or select an alternative target sport.</li>
+                    <li><span class="dot">▹</span> <b>Mandatory Clinical Rationale:</b> Enforces minimum 15-character technical justification for any override.</li>
+                    <li><span class="dot">▹</span> <b>Immutable Audit Trail:</b> Writes actor ID, target, timestamp, and justification to SQLite <code>audit_logs</code>.</li>
+                    <li><span class="dot">▹</span> <b>Verified Status Badge:</b> Displays verified blue badge on student athletic dossier.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: FEATURE 4 - WHAT-IF SIMULATOR -->
+    <div class="slide-container" id="slide7">
+        <div class="slide-header">
+            <span>FEATURE 4 &nbsp;|&nbsp; UCS503P</span>
+            <span class="slide-num">07 / 13</span>
+        </div>
+        <div class="slide-title-area">
+            <div class="slide-title">Feature 4: Interactive What-If sensitivity simulator</div>
+            <div class="slide-subtitle">Empowering athletes with visual proof that targeted physical conditioning directly unlocks sport selection</div>
+        </div>
+        <div class="grid-4">
+            <div class="card-box">
+                <div class="icon-circle blue">🎚️</div>
+                <div class="card-title">Real-Time Reactive Sliders</div>
+                <div class="card-desc">Athletes manipulate sliders for Sprint, 600m Run, Push-ups, Shuttle, and Sit & Reach.</div>
+            </div>
+            <div class="card-box">
+                <div class="icon-circle emerald">⚡</div>
+                <div class="card-title">Sub-30ms Client Math</div>
+                <div class="card-desc">Suitability probabilities recalculate reactively in client state without slow backend roundtrips.</div>
+            </div>
+            <div class="card-box">
+                <div class="icon-circle amber">📉</div>
+                <div class="card-title">Dynamic Deficit Reduction</div>
+                <div class="card-desc">Watch deficit percentage tick down toward 0% as individual metrics reach benchmark cutoffs.</div>
+            </div>
+            <div class="card-box">
+                <div class="icon-circle emerald">🎯</div>
+                <div class="card-title">Motivational Validation</div>
+                <div class="card-desc">Proves to students that dropping 0.4s in sprint unlocks their preferred sport squad selection.</div>
+            </div>
+        </div>
+        <div class="banner-strip">
+            <span><b>Simulation Pipeline:</b> Slider Change → Reactive Math Vector → Re-evaluates Benchmark Cutoffs → Zero-Deficit Badge Flips → Live UI Re-render</span>
+            <span class="chip">Zero Latency Feedback</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: FEATURE 5 - 180-200 MIN/WK REMEDIAL PLAN -->
+    <div class="slide-container" id="slide8">
+        <div class="slide-header">
+            <span>FEATURE 5 &nbsp;|&nbsp; UCS503P</span>
+            <span class="slide-num">08 / 13</span>
+        </div>
+        <div class="slide-title-area">
+            <div class="slide-title">Feature 5: 180–200 min/week remedial regimen</div>
+            <div class="slide-subtitle">Translating diagnostic testing into actionable, curriculum-standard athletic conditioning routines</div>
+        </div>
+        <div class="split-2">
+            <div class="split-box">
+                <div class="split-header">
+                    <div class="icon-circle emerald">🏃</div>
+                    <h3>Targeted Conditioning Regimen</h3>
+                </div>
+                <ul class="bullet-list">
+                    <li><span class="dot">▹</span> <b>Curriculum-Compliant Volume:</b> Enforces exactly 180–200 min/week minimum training volume.</li>
+                    <li><span class="dot">▹</span> <b>Targeted to Primary Deficit:</b> Focuses specifically on the athlete's identified bottleneck (e.g. Upper Body Push or Aerobic Cardio).</li>
+                    <li><span class="dot">▹</span> <b>Structured 3-Day Split:</b>
+                        <br>&nbsp;&nbsp;• <i>Session 1 (60 min):</i> Plyometric & Agility Progression
+                        <br>&nbsp;&nbsp;• <i>Session 2 (60 min):</i> Primary Deficit Hypertrophy & Strength
+                        <br>&nbsp;&nbsp;• <i>Session 3 (70 min):</i> Aerobic Interval & Core Conditioning</li>
+                </ul>
+            </div>
+            <div class="split-box">
+                <div class="split-header">
+                    <div class="icon-circle blue">📊</div>
+                    <h3>Longitudinal Delta Progress Tracking</h3>
+                </div>
+                <ul class="bullet-list">
+                    <li><span class="dot">▹</span> <b>Direct Delta Comparison:</b> Automatically calculates numeric change against previous semester baselines.</li>
+                    <li><span class="dot">▹</span> <b>Directional Performance Cards:</b>
+                        <br>&nbsp;&nbsp;• <i>Sprint 50m:</i> 7.9s (Previous: 8.2s) → <span style="color:#34d399;">+0.3s Faster (Green)</span>
+                        <br>&nbsp;&nbsp;• <i>Push-ups:</i> 22 reps (Previous: 18 reps) → <span style="color:#34d399;">+4 Reps Gain (Green)</span></li>
+                    <li><span class="dot">▹</span> <b>6-Week Re-evaluation Cycle:</b> Re-tests close deficits; automatically advances squad readiness.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: TRUST & SECURITY -->
+    <div class="slide-container" id="slide9">
+        <div class="slide-header">
+            <span>GOVERNANCE & SECURITY &nbsp;|&nbsp; UCS503P</span>
+            <span class="slide-num">09 / 13</span>
+        </div>
+        <div class="slide-title-area">
+            <div class="slide-title">Trust, ethics and security by design</div>
+            <div class="slide-subtitle">Ethical engineering principles ensuring data integrity, privacy, and accountability</div>
+        </div>
+        <div class="grid-6">
+            <div class="capability-card">
+                <div class="icon-circle emerald">🛡️</div>
+                <div class="cap-content">
+                    <span class="card-title">Human-in-the-Loop AI</span>
+                    <span class="card-desc">AI advises; certified coaches decide. No student's athletic future is automated.</span>
+                </div>
+            </div>
+            <div class="capability-card">
+                <div class="icon-circle blue">📐</div>
+                <div class="cap-content">
+                    <span class="card-title">Exact Arithmetic Gaps</span>
+                    <span class="card-desc">Clear percentage shortfalls rather than unexplainable neural network weights.</span>
+                </div>
+            </div>
+            <div class="capability-card">
+                <div class="icon-circle amber">📝</div>
+                <div class="cap-content">
+                    <span class="card-title">Immutable Audit Trail</span>
+                    <span class="card-desc">Every coach override, score modification, and assessment change is recorded.</span>
+                </div>
+            </div>
+            <div class="capability-card">
+                <div class="icon-circle emerald">🔑</div>
+                <div class="cap-content">
+                    <span class="card-title">Frictionless Roll Auth</span>
+                    <span class="card-desc">Students login via Roll No (^STU-\d+$) without password loss friction; bcrypt for staff.</span>
+                </div>
+            </div>
+            <div class="capability-card">
+                <div class="icon-circle blue">🔒</div>
+                <div class="cap-content">
+                    <span class="card-title">Strict Role-Based Gates</span>
+                    <span class="card-desc">Students see only their dossier; coaches see assigned classes; admins govern norms.</span>
+                </div>
+            </div>
+            <div class="capability-card">
+                <div class="icon-circle red">🛑</div>
+                <div class="cap-content">
+                    <span class="card-title">Biological Range Armor</span>
+                    <span class="card-desc">Strict boundary value limits reject impossible physiological test values.</span>
+                </div>
+            </div>
+        </div>
+        <div class="slide-header" style="border: none; padding: 0;">
+            <span style="color: var(--text-dim); font-size: 12px;">Zero reliance on external third-party cloud analytics — fully self-hosted institutional privacy.</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: ARCHITECTURE -->
+    <div class="slide-container" id="slide10">
+        <div class="slide-header">
+            <span>ENGINEERING ARCHITECTURE &nbsp;|&nbsp; UCS503P</span>
+            <span class="slide-num">10 / 13</span>
+        </div>
+        <div class="slide-title-area">
+            <div class="slide-title">System architecture</div>
+            <div class="slide-subtitle">Modular 5-tier decoupled software architecture designed for reliability, speed, and containerization</div>
+        </div>
+        <div class="arch-grid">
+            <div class="arch-col">
+                <span class="arch-title">Presentation</span>
+                <span class="arch-item">React 18 SPA</span>
+                <span class="arch-item">Vite Build Engine</span>
+                <span class="arch-item">Tailwind CSS</span>
+                <span class="arch-item">1720px Wide Grid</span>
+                <span class="arch-item">Lucide Icons</span>
+            </div>
+            <div class="arch-col">
+                <span class="arch-title">API Gateway</span>
+                <span class="arch-item">Node.js v20.x</span>
+                <span class="arch-item">Express 5 Router</span>
+                <span class="arch-item">JWT Authentication</span>
+                <span class="arch-item">CORS Middleware</span>
+                <span class="arch-item">Range Validation</span>
+            </div>
+            <div class="arch-col">
+                <span class="arch-title">Core Services</span>
+                <span class="arch-item">Assessment Engine</span>
+                <span class="arch-item">180-200m Synthesizer</span>
+                <span class="arch-item">Coach Override Desk</span>
+                <span class="arch-item">Audit Logger</span>
+                <span class="arch-item">Roll Auth Broker</span>
+            </div>
+            <div class="arch-col">
+                <span class="arch-title">ML Subsystem</span>
+                <span class="arch-item">Python 3.10+</span>
+                <span class="arch-item">Child Process IPC</span>
+                <span class="arch-item">scikit-learn Ensemble</span>
+                <span class="arch-item">Zero-Deficit Analyzer</span>
+                <span class="arch-item">Khelo India Norms</span>
+            </div>
+            <div class="arch-col">
+                <span class="arch-title">Persistence</span>
+                <span class="arch-item">SQLite 3 (ACID)</span>
+                <span class="arch-item">better-sqlite3 DAO</span>
+                <span class="arch-item">5 Relational Tables</span>
+                <span class="arch-item">Docker Host Volume</span>
+                <span class="arch-item">Zero Data Loss</span>
+            </div>
+        </div>
+        <div class="banner-strip">
+            <span><b>Containerized Topology:</b> Client Browser → Docker Container (Express Port 5000 + Python Venv) → Persistent Volume (/app/data)</span>
+            <span class="chip">Dockerized Deployment</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: ROLES & TRADE FLOW -->
+    <div class="slide-container" id="slide11">
+        <div class="slide-header">
+            <span>USER ECOSYSTEM &nbsp;|&nbsp; UCS503P</span>
+            <span class="slide-num">11 / 13</span>
+        </div>
+        <div class="slide-title-area">
+            <div class="slide-title">Four roles, one unified assessment flow</div>
+            <div class="slide-subtitle">A seamless lifecycle from athletic registration to state-level squad selection</div>
+        </div>
+        <div class="grid-4">
+            <div class="card-box">
+                <div class="icon-circle blue">🏃</div>
+                <div class="card-title">Student Athlete</div>
+                <div class="card-desc">Logs in via roll number; explores dossier, tests what-if gains, and trains on weekly drills.</div>
+            </div>
+            <div class="card-box">
+                <div class="icon-circle emerald">📋</div>
+                <div class="card-title">PE Coach</div>
+                <div class="card-desc">Enters physical test batteries, reviews AI guidance, overrides sports, customizes workouts.</div>
+            </div>
+            <div class="card-box">
+                <div class="icon-circle amber">👨‍👩‍👧</div>
+                <div class="card-title">Parent / Guardian</div>
+                <div class="card-desc">Monitors child's biometric growth percentiles, sport matches, and coach feedback cards.</div>
+            </div>
+            <div class="card-box">
+                <div class="icon-circle blue">🏫</div>
+                <div class="card-title">School Admin</div>
+                <div class="card-desc">Uploads student rosters, configures institutional standards, and audits coach override records.</div>
+            </div>
+        </div>
+        <div class="banner-strip" style="justify-content: center; font-weight: 700; gap: 14px;">
+            <span>Student Registration</span> → <span>Khelo India Battery</span> → <span>Zero-Deficit ML Gating</span> → <span>Coach Override</span> → <span>180-200m Remedial Plan</span> → <span>Squad Selection</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: QUALITY & TESTING -->
+    <div class="slide-container" id="slide12">
+        <div class="slide-header">
+            <span>TESTING & VERIFICATION &nbsp;|&nbsp; UCS503P</span>
+            <span class="slide-num">12 / 13</span>
+        </div>
+        <div class="slide-title-area">
+            <div class="slide-title">Quality: 28 of 28 automated checks passed</div>
+            <div class="slide-subtitle">Rigorous black-box and white-box test verification conducted across all system tiers</div>
+        </div>
+        <div class="grid-4">
+            <div class="card-box">
+                <div class="icon-circle emerald" style="font-size: 20px; font-weight:800;">100%</div>
+                <div class="card-title">Test Pass Rate</div>
+                <div class="card-desc">28 of 28 unit and integration tests passing with 0 failures or regressions.</div>
+            </div>
+            <div class="card-box">
+                <div class="icon-circle blue" style="font-size: 18px; font-weight:800;">V(G)=5</div>
+                <div class="card-title">Cyclomatic Complexity</div>
+                <div class="card-desc">100% Basis Path coverage across all 5 independent execution branches of the gating engine.</div>
+            </div>
+            <div class="card-box">
+                <div class="icon-circle emerald">📐</div>
+                <div class="card-title">Strict EP & BVA</div>
+                <div class="card-desc">Equivalence Partitioning & Boundary Value Analysis verified on all 7 physical metric inputs.</div>
+            </div>
+            <div class="card-box">
+                <div class="icon-circle amber">🔍</div>
+                <div class="card-title">Peer-Audited Release</div>
+                <div class="card-desc">Closed BUG-01 to BUG-04; verified roll number auth regex and full-width 1720px UI layout.</div>
+            </div>
+        </div>
+        <div class="banner-strip">
+            <span><b>Test Harness:</b> Vitest Unit Tests · Supertest API Integration · Dr. Ghazy Assassa Doc: T_01 Templates · Zero Diagnostics</span>
+            <span class="chip emerald">Production Ready</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: THANK YOU -->
+    <div class="slide-container" id="slide13">
+        <div class="slide-header">
+            <span>PROJECT EVALUATION &nbsp;|&nbsp; UCS503P</span>
+            <span class="slide-num">13 / 13</span>
+        </div>
+        <div class="cover-content">
+            <div class="cover-heading" style="font-size: 48px;">Thank you</div>
+            <div class="cover-tagline" style="font-size: 20px; color: #38bdf8; font-weight: 700;">
+                Empowering grassroots athletic talent through explainable, coach-adjudicated sports intelligence.
+            </div>
+            <div style="margin-top: 24px; display: flex; gap: 36px;">
+                <div>
+                    <span class="label-sm">TEAM MEMBERS</span>
+                    <div style="font-size: 16px; font-weight: 700; color: #fff; margin-top: 4px;">Kiratpreet Kaur (1024030402)</div>
+                    <div style="font-size: 16px; font-weight: 700; color: #fff;">Prisha Goyal (1024030404)</div>
+                    <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">BE Second Year, CSE &nbsp;|&nbsp; Group: 3C31</div>
+                </div>
+                <div>
+                    <span class="label-sm">FACULTY GUIDE</span>
+                    <div style="font-size: 16px; font-weight: 700; color: #fff; margin-top: 4px;">Mr. Hardik</div>
+                    <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">Computer Science & Engineering Department</div>
+                </div>
+            </div>
+        </div>
+        <div class="cover-footer">
+            <div style="display: flex; gap: 24px; font-size: 13px; color: #94a3b8;">
+                <span><b>CODE:</b> github.com/kiratpreet3108/FitForge</span>
+                <span><b>PORTAL:</b> localhost:5173</span>
+                <span><b>API:</b> localhost:5000</span>
+            </div>
+            <div class="presenter-meta" style="color: var(--primary); font-weight: 700;">
+                React 18 &nbsp;|&nbsp; Express.js &nbsp;|&nbsp; SQLite &nbsp;|&nbsp; scikit-learn &nbsp;|&nbsp; Docker
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
