@@ -2,8 +2,12 @@ import { useState } from "react";
 import api from "../services/api";
 
 export function AssessmentPage({ onBack, onAnalyze }) {
+  const [entryMode, setEntryMode] = useState("roster"); // "roster" | "custom"
   const [formData, setFormData] = useState({
     student: "",
+    customName: "",
+    customRollNo: "",
+    customCategory: "College / University",
     assessmentDate: new Date().toISOString().split("T")[0],
     age: "",
     height: "",
@@ -15,15 +19,15 @@ export function AssessmentPage({ onBack, onAnalyze }) {
     plank: "",
     broadJump: "",
     flexibility: "",
-    attendance: "",
-    coachRating: "",
+    attendance: "95",
+    coachRating: "9",
     gender: "",
     gradeLevel: "",
-    classParticipationLevel: "",
-    motivationLevel: "",
-    previousSemesterPeGrade: "",
-    healthFitnessKnowledgeScore: "",
-    physicalActivityHours: "",
+    classParticipationLevel: "High",
+    motivationLevel: "High",
+    previousSemesterPeGrade: "A",
+    healthFitnessKnowledgeScore: "85",
+    physicalActivityHours: "10",
   });
 
   const [loading, setLoading] = useState(false);
@@ -126,6 +130,34 @@ export function AssessmentPage({ onBack, onAnalyze }) {
         healthFitnessKnowledgeScore: "82",
         physicalActivityHours: "10",
       });
+    } else if (type === "college_talent") {
+      setEntryMode("custom");
+      setFormData({
+        student: "Kiratpreet Kaur",
+        customName: "Kiratpreet Kaur",
+        customRollNo: "COL-101",
+        customCategory: "College / University",
+        assessmentDate: new Date().toISOString().split("T")[0],
+        age: "20",
+        height: "168",
+        weight: "58",
+        sprint: "7.3",
+        shuttle: "9.5",
+        pushups: "28",
+        situps: "35",
+        plank: "95",
+        broadJump: "195",
+        flexibility: "34",
+        attendance: "96",
+        coachRating: "9",
+        gender: "Female",
+        gradeLevel: "College 2nd Year",
+        classParticipationLevel: "High",
+        motivationLevel: "High",
+        previousSemesterPeGrade: "A",
+        healthFitnessKnowledgeScore: "90",
+        physicalActivityHours: "10",
+      });
     } else if (type === "developing") {
       setFormData({
         student: "STU-002 - Aman Singh",
@@ -158,11 +190,26 @@ export function AssessmentPage({ onBack, onAnalyze }) {
     setLoading(true);
 
     try {
-      const assessmentResult = await api.createAssessment(formData);
+      const athleteName = entryMode === "custom"
+        ? (formData.customName?.trim() || "Direct Athlete")
+        : (formData.student.includes(" - ") ? formData.student.split(" - ")[1] : formData.student);
+      
+      const athleteCode = entryMode === "custom"
+        ? (formData.customRollNo?.trim() || `COL-${Math.floor(100 + Math.random() * 900)}`)
+        : (formData.student.split(" - ")[0] || "STU-001");
+
+      const payload = {
+        ...formData,
+        student: athleteName,
+        studentName: athleteName,
+        studentCode: athleteCode,
+      };
+
+      const assessmentResult = await api.createAssessment(payload);
       const savedAssessment = assessmentResult.assessment;
       const predictionResult = await api.predictAssessment(savedAssessment.id);
 
-      onAnalyze(predictionResult.assessment);
+      onAnalyze(predictionResult.assessment || savedAssessment);
     } catch (error) {
       console.error("ASSESSMENT / ML ERROR:", error);
       alert(`Error: ${error.message}`);
@@ -201,6 +248,9 @@ export function AssessmentPage({ onBack, onAnalyze }) {
           <button type="button" className="preset-btn badminton" onClick={() => loadPreset("badminton_agility")}>
             🏸 Agility Star (Simran)
           </button>
+          <button type="button" className="preset-btn college" onClick={() => loadPreset("college_talent")}>
+            🎓 College Athlete (Direct Entry)
+          </button>
           <button type="button" className="preset-btn dev" onClick={() => loadPreset("developing")}>
             📈 Baseline Performer (Aman)
           </button>
@@ -213,27 +263,88 @@ export function AssessmentPage({ onBack, onAnalyze }) {
           <div className="card-header-flex">
             <div>
               <h2><span className="section-step-num">01</span> Athlete Identification</h2>
-              <p className="section-description">Select student from school roster and set evaluation date.</p>
+              <p className="section-description">Select student from school roster or enter custom candidate metrics directly.</p>
             </div>
             <span className="section-badge">Demographics</span>
           </div>
 
+          <div className="athlete-mode-toggle">
+            <button
+              type="button"
+              className={`athlete-mode-btn ${entryMode === "roster" ? "active" : ""}`}
+              onClick={() => setEntryMode("roster")}
+            >
+              🏫 School Roster Candidates
+            </button>
+            <button
+              type="button"
+              className={`athlete-mode-btn ${entryMode === "custom" ? "active" : ""}`}
+              onClick={() => setEntryMode("custom")}
+            >
+              ✍️ Direct Entry (Any Student / College Athlete)
+            </button>
+          </div>
+
           <div className="form-grid">
-            <div className="field full-width">
-              <label>Select Student Roster Candidate *</label>
-              <select
-                name="student"
-                value={formData.student}
-                onChange={handleChange}
-                required
-              >
-                <option value="">-- Choose Student --</option>
-                <option value="STU-001 - Arjun Sharma">STU-001 - Arjun Sharma (Class 10-A)</option>
-                <option value="STU-002 - Aman Singh">STU-002 - Aman Singh (Class 10-B)</option>
-                <option value="STU-003 - Simran Kaur">STU-003 - Simran Kaur (Class 9-C)</option>
-                <option value="STU-004 - Rahul Verma">STU-004 - Rahul Verma (Class 11-A)</option>
-              </select>
-            </div>
+            {entryMode === "roster" ? (
+              <div className="field full-width">
+                <label>Select Student Roster Candidate *</label>
+                <select
+                  name="student"
+                  value={formData.student}
+                  onChange={handleChange}
+                  required={entryMode === "roster"}
+                >
+                  <option value="">-- Choose Student --</option>
+                  <option value="STU-001 - Arjun Sharma">STU-001 - Arjun Sharma (Class 10-A)</option>
+                  <option value="STU-002 - Aman Singh">STU-002 - Aman Singh (Class 10-B)</option>
+                  <option value="STU-003 - Simran Kaur">STU-003 - Simran Kaur (Class 9-C)</option>
+                  <option value="STU-004 - Rahul Verma">STU-004 - Rahul Verma (Class 11-A)</option>
+                  <option value="STU-005 - Neha Patel">STU-005 - Neha Patel (Class 8-B)</option>
+                  <option value="STU-006 - Karan Johar">STU-006 - Karan Johar (Class 11-C)</option>
+                </select>
+              </div>
+            ) : (
+              <>
+                <div className="field">
+                  <label>Athlete / Candidate Full Name *</label>
+                  <input
+                    type="text"
+                    name="customName"
+                    placeholder="e.g. Kiratpreet Kaur"
+                    value={formData.customName || ""}
+                    onChange={handleChange}
+                    required={entryMode === "custom"}
+                  />
+                </div>
+
+                <div className="field">
+                  <label>Athlete ID / College Roll No (Optional)</label>
+                  <input
+                    type="text"
+                    name="customRollNo"
+                    placeholder="e.g. COL-101 / Roll No"
+                    value={formData.customRollNo || ""}
+                    onChange={handleChange}
+                  />
+                </div>
+
+                <div className="field">
+                  <label>Cohort / Institution Category *</label>
+                  <select
+                    name="customCategory"
+                    value={formData.customCategory || "College / University"}
+                    onChange={handleChange}
+                  >
+                    <option value="Middle School">Middle School (6th - 8th)</option>
+                    <option value="High School">High School (9th - 10th)</option>
+                    <option value="Senior Secondary">Senior Secondary (11th - 12th)</option>
+                    <option value="College / University">College / University (Undergraduate)</option>
+                    <option value="Open / Adult Athlete">Open / Adult Athlete</option>
+                  </select>
+                </div>
+              </>
+            )}
 
             <div className="field">
               <label>Assessment Date *</label>
@@ -251,9 +362,9 @@ export function AssessmentPage({ onBack, onAnalyze }) {
               <input
                 type="number"
                 name="age"
-                placeholder="e.g. 15"
-                min="8"
-                max="20"
+                placeholder="e.g. 19"
+                min="6"
+                max="50"
                 value={formData.age}
                 onChange={handleChange}
                 required
@@ -271,11 +382,22 @@ export function AssessmentPage({ onBack, onAnalyze }) {
             </div>
 
             <div className="field">
-              <label>Grade Level *</label>
+              <label>Grade / Study Year *</label>
               <select name="gradeLevel" value={formData.gradeLevel} onChange={handleChange} required>
-                <option value="">Select grade</option>
-                {["8th", "9th", "10th", "11th", "12th"].map((grade) => (
-                  <option key={grade} value={grade}>{grade} Grade</option>
+                <option value="">Select level</option>
+                {[
+                  "8th Grade",
+                  "9th Grade",
+                  "10th Grade",
+                  "11th Grade",
+                  "12th Grade",
+                  "College 1st Year",
+                  "College 2nd Year",
+                  "College 3rd Year",
+                  "College 4th Year",
+                  "Open Athlete"
+                ].map((grade) => (
+                  <option key={grade} value={grade}>{grade}</option>
                 ))}
               </select>
             </div>

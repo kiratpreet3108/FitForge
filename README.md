@@ -1,5 +1,6 @@
 # FitForge: AI-Powered Student Sports Talent & Fitness Guidance Portal
 
+[![Live Demo](https://img.shields.io/badge/Live%20Website-fit--forge--ruddy.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://fit-forge-ruddy.vercel.app/)
 [![Course](https://img.shields.io/badge/Course-UCS503P%20Software%20Engineering-orange.svg)]()
 [![Frontend](https://img.shields.io/badge/Frontend-React%2019%20%7C%20Vite%208-blue.svg)](code/frontend)
 [![Backend](https://img.shields.io/badge/Backend-Node.js%20%7C%20Express-green.svg)](code/backend)
@@ -8,6 +9,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Multi--Stage%20Compose-2496ED.svg)](docker-compose.yml)
 [![Standard](https://img.shields.io/badge/Standard-Khelo%20India%20Battery-red.svg)](docs/project-overview.md)
 
+> **🚀 Live Web Application:** [https://fit-forge-ruddy.vercel.app/](https://fit-forge-ruddy.vercel.app/)  
 > **From raw physical fitness data to coach-approved athletic guidance.**  
 > An enterprise-grade, human-in-the-loop athletic talent identification and remedial conditioning platform designed for schools and youth sports academies.
 

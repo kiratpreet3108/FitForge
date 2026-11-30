@@ -1398,7 +1398,48 @@
 .preset-btn.sprinter:hover { border-color: #38bdf8; color: #38bdf8; }
 .preset-btn.football:hover { border-color: #34d399; color: #34d399; }
 .preset-btn.badminton:hover { border-color: #f472b6; color: #f472b6; }
+.preset-btn.college:hover { border-color: #c084fc; color: #c084fc; }
 .preset-btn.dev:hover { border-color: #fbbf24; color: #fbbf24; }
+
+/* Athlete Mode Toggle (School Roster vs Direct Entry) */
+.athlete-mode-toggle {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 5px;
+  border-radius: 12px;
+  width: fit-content;
+  flex-wrap: wrap;
+}
+
+.athlete-mode-btn {
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.athlete-mode-btn:hover {
+  color: #0f172a;
+  background: #f1f5f9;
+}
+
+.athlete-mode-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
 
 /* Athletic Form Cards */
 .form-card.athletic-card {
