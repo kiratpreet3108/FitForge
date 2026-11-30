@@ -861,6 +861,19 @@ app.use((error, _req, res, _next) => {
   return res.status(500).json({ message: "Unexpected server error" });
 });
 
+// Serve frontend static build in all-in-one unified deployments
+const clientDist = path.join(__dirname, "public");
+const fallbackDist = path.join(__dirname, "..", "frontend", "dist");
+const staticPath = fs.existsSync(clientDist) ? clientDist : (fs.existsSync(fallbackDist) ? fallbackDist : null);
+
+if (staticPath) {
+  app.use(express.static(staticPath));
+  app.use((req, res, next) => {
+    if (req.path.startsWith("/api")) return next();
+    res.sendFile(path.join(staticPath, "index.html"));
+  });
+}
+
 async function startServer() {
   try {
     await initDatabase();
